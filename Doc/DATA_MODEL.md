@@ -40,7 +40,7 @@
   the AI alt text (one vision call covers both alt + filename).
 
 ### Orders
-- `orderNumber` (PE-xxxx), `email`, `customer` (relation → Customers)
+- `orderNumber` (PE-YYMMDD-XXXXXXXX, random), `email`, `customer` (relation → Customers)
 - `items` (product, title/size/qty/unitPrice snapshot), `currency` (**INR**), `subtotal`,
   `shipping`, `tax`, `total`
 - `paymentProvider` (razorpay/cod), `paymentStatus`, `providerRef`, `shippingAddress`,

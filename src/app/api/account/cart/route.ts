@@ -34,6 +34,8 @@ export async function GET(req: Request) {
     .map((r) => {
       const p = byId.get(String(r.product))
       if (!p) return null
+      // Rows saved before colour was stored can't be ordered; drop them.
+      if (!r.color && p.colors?.length) return null
       return {
         productId: p.id,
         slug: p.slug,
@@ -42,6 +44,7 @@ export async function GET(req: Request) {
         image: p.image?.url ?? null,
         accentColor: p.accentColor ?? null,
         size: r.size ?? null,
+        color: r.color ?? null,
         quantity: r.quantity ?? 1,
       }
     })
@@ -64,6 +67,7 @@ export async function PUT(req: Request) {
   const cart = (body.cart || []).map((i) => ({
     product: i.productId,
     size: i.size || undefined,
+    color: i.color || undefined,
     quantity: Math.max(1, Math.floor(i.quantity || 1)),
   }))
   const wishlist = (body.wishlist || []).filter(Boolean)

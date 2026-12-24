@@ -2,6 +2,20 @@
 
 > Running log of notable changes, newest first. Update with every meaningful change.
 
+## 2026-12-25 (Security + payment fixes) — pending deploy
+> **Before deploying:** run `Doc/migrations/2026-12-25-security-fixes.sql` on the live database.
+- **Admin access.** `Users` and `Media` writes are now explicitly admin-only. Payload's default
+  allowed any signed-in customer to create admins.
+- **Email verification can't be skipped.** Customers are created only via `/api/auth/register`;
+  `isVerified` and the OTP fields can't be set (or the OTP fields read) through the public API.
+- **Razorpay.** `lib/razorpayOrders.ts` settles payments for both `/verify` and the webhook. The
+  order and amount come from Razorpay, not the browser. A bad signature no longer changes orders.
+- **Orders.** Random, non-guessable order numbers (`PE-YYMMDD-XXXXXXXX`). Only unpaid Razorpay
+  drafts can be reused; placed Pay-on-Delivery orders can't be edited from checkout.
+- **Cart.** The account cart stores colour, so lines no longer duplicate on every page load.
+- **Upgrades.** Payload 3.91.0 (pinned: 3.93+ needs Node 22+), Next.js 16.5.3, React 19.2.9.
+- Removed Stripe mentions from the privacy and terms pages.
+
 ## 2026-06-29 (Collections, Categories AI-SEO, display-order clarity) — pending push
 - **New `Collections` collection** — themed, cross-category groupings (Diwali, Holi…). A product
   can belong to many via a new `products.collections` relation. Storefront `/collections` (index)

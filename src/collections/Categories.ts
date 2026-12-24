@@ -33,7 +33,7 @@ export const Categories: CollectionConfig = {
           throw new APIError(
             `Can't delete this category — ${used.totalDocs} product(s) still use it. Move or delete those products first.`,
             400,
-            undefined,
+            { productCount: used.totalDocs }, // needed for the message to show in production builds
             true, // public: show this message in the admin
           )
         }

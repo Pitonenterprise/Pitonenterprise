@@ -95,7 +95,8 @@ export async function POST(req: Request) {
   }
 
   // Reuse the customer's existing pending draft order (from a prior attempt) instead of
-  // creating a duplicate. Only reuse if it's theirs and still unpaid.
+  // creating a duplicate. Only an unpaid online-payment draft can be reused: a Pay-on-Delivery
+  // order is already placed, so it must never be edited from here.
   let order: any = null
   if (draftOrderNumber) {
     const existing = await payload.find({
@@ -106,8 +107,24 @@ export async function POST(req: Request) {
       overrideAccess: true,
     })
     const draft: any = existing.docs[0]
-    if (draft && String(draft.customer) === String(customerId) && draft.paymentStatus === 'pending') {
-      order = await payload.update({ collection: 'orders', id: draft.id, overrideAccess: true, data: orderData })
+    if (draft) {
+      // The conditions are part of the update itself, so a draft that is paid in the
+      // meantime is left alone and a new order is created instead.
+      const updated = await payload.update({
+        collection: 'orders',
+        where: {
+          and: [
+            { id: { equals: draft.id } },
+            { customer: { equals: customerId } },
+            { paymentProvider: { equals: 'razorpay' } },
+            { paymentStatus: { equals: 'pending' } },
+            { fulfillmentStatus: { equals: 'processing' } },
+          ],
+        },
+        overrideAccess: true,
+        data: orderData,
+      })
+      order = updated.docs[0] ?? null
     }
   }
   if (!order) {

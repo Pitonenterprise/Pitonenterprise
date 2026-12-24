@@ -1,5 +1,17 @@
+import crypto from 'crypto'
 import type { CollectionConfig } from 'payload'
 import { isAdmin, isAdminOrSelf } from '../access'
+
+// No 0/O/1/I/L, so numbers are easy to read out over the phone.
+const ORDER_CHARS = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'
+
+// e.g. PE-261224-7KQ4MWXA: date + 8 random characters (~850 billion combinations a day),
+// so numbers don't clash and can't be guessed.
+export function generateOrderNumber(now = new Date()): string {
+  const day = now.toISOString().slice(2, 10).replace(/-/g, '')
+  const code = Array.from({ length: 8 }, () => ORDER_CHARS[crypto.randomInt(ORDER_CHARS.length)]).join('')
+  return `PE-${day}-${code}`
+}
 
 export const Orders: CollectionConfig = {
   slug: 'orders',
@@ -20,9 +32,7 @@ export const Orders: CollectionConfig = {
     beforeChange: [
       ({ data, operation }) => {
         if (operation === 'create' && !data.orderNumber) {
-          // Human-friendly order number; uniqueness backed by the row id.
-          const rand = Math.floor(Math.random() * 9000) + 1000
-          data.orderNumber = `PE-${rand}`
+          data.orderNumber = generateOrderNumber()
         }
         return data
       },

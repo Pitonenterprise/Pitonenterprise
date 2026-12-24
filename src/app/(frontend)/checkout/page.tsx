@@ -285,8 +285,8 @@ export default function CheckoutPage() {
           <h2 className="font-display text-2xl">Order</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {cart.map((i) => (
-              <li key={`${i.productId}-${i.size ?? ''}`} className="flex justify-between gap-2">
-                <span className="text-muted">{i.title}{i.size ? ` · ${i.size}` : ''} × {i.quantity}</span>
+              <li key={`${i.productId}-${i.size ?? ''}-${i.color ?? ''}`} className="flex justify-between gap-2">
+                <span className="text-muted">{i.title}{i.color ? ` · ${i.color}` : ''}{i.size ? ` · ${i.size}` : ''} × {i.quantity}</span>
                 <span>{format(i.price * i.quantity)}</span>
               </li>
             ))}

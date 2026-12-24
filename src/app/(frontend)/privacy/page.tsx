@@ -38,7 +38,7 @@ export default function PrivacyPage() {
       <h2>Sharing your information</h2>
       <p>We share information only as needed to run the store, with trusted providers such as:</p>
       <ul>
-        <li>Payment processors (e.g. Stripe, Razorpay) to take payment securely.</li>
+        <li>Payment processors (e.g. Razorpay) to take payment securely.</li>
         <li>Shipping and logistics partners to deliver your order.</li>
         <li>Email and hosting providers that power our website and notifications.</li>
       </ul>

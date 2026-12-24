@@ -13,10 +13,13 @@
 2. Server (`/api/checkout`) recomputes totals in INR, creates/updates a pending Order, and
    creates a Razorpay **order** (amount in paise). Reuses a pending "draft" order on retries.
 3. Client opens the **Razorpay Checkout popup** over the site (no redirect).
-4. On success, `/api/checkout/verify` verifies the signature (HMAC, timing-safe) and marks the
-   order **paid**. Pay-on-Delivery places the order immediately (paid on delivery).
-5. `POST /api/webhooks/razorpay` (verified with `RAZORPAY_WEBHOOK_SECRET`) is a second,
-   independent confirmation. Never trust the client for payment status.
+4. On success, `/api/checkout/verify` checks the signature (HMAC, timing-safe). Then
+   `lib/razorpayOrders.ts` asks Razorpay which of our orders was paid (`notes.orderId`) and how
+   much, and marks it **paid** only if the amount equals the order total. A mismatch leaves the
+   order unpaid and is logged as `[razorpay] ... does not match` for manual review.
+   Pay-on-Delivery places the order immediately (paid on delivery).
+5. `POST /api/webhooks/razorpay` (verified with `RAZORPAY_WEBHOOK_SECRET`) runs the same check
+   independently. Subscribe it to `payment.captured` and `order.paid`.
 
 ## Env
 - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` (test keys set in dev;

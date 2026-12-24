@@ -1,6 +1,11 @@
 import type { CollectionConfig } from 'payload'
 import { APIError } from 'payload'
-import { isAdmin, isAdminOrCustomerSelf } from '../access'
+import { isAdmin, isAdminField, isAdminOrCustomerSelf } from '../access'
+
+// Verification state may only be changed by admins or our own server code (the Local API
+// with overrideAccess), never by a customer through the public REST/GraphQL API.
+const serverManaged = { create: isAdminField, update: isAdminField }
+const serverOnly = { ...serverManaged, read: isAdminField }
 
 // Storefront customer accounts, separate auth from admin `users`.
 // Email OTP verification: accounts start unverified and cannot sign in until they
@@ -14,10 +19,12 @@ export const Customers: CollectionConfig = {
     group: 'Shop',
   },
   access: {
-    create: () => true, // public registration
+    // Public sign-up goes through /api/auth/register, which enforces the email OTP.
+    create: isAdmin,
     read: isAdminOrCustomerSelf,
     update: isAdminOrCustomerSelf,
     delete: isAdmin,
+    unlock: isAdmin,
     admin: () => false, // customers cannot access the admin panel
   },
   hooks: {
@@ -25,7 +32,9 @@ export const Customers: CollectionConfig = {
       ({ user }) => {
         if (!(user as { isVerified?: boolean }).isVerified) {
           // Recognizable code so the login UI can route to the OTP screen.
-          throw new APIError('ACCOUNT_NOT_VERIFIED', 403, undefined, true)
+          // The data argument is required: without it Payload replaces the message with a
+          // generic one in production builds (minified error classes have no name).
+          throw new APIError('ACCOUNT_NOT_VERIFIED', 403, { code: 'ACCOUNT_NOT_VERIFIED' }, true)
         }
       },
     ],
@@ -35,12 +44,13 @@ export const Customers: CollectionConfig = {
       name: 'isVerified',
       type: 'checkbox',
       defaultValue: false,
+      access: serverManaged,
       admin: { position: 'sidebar', description: 'Email confirmed via OTP.' },
     },
     // OTP state, server-managed, hidden from the admin UI.
-    { name: 'otpHash', type: 'text', admin: { hidden: true } },
-    { name: 'otpExpiresAt', type: 'date', admin: { hidden: true } },
-    { name: 'otpAttempts', type: 'number', defaultValue: 0, admin: { hidden: true } },
+    { name: 'otpHash', type: 'text', access: serverOnly, admin: { hidden: true } },
+    { name: 'otpExpiresAt', type: 'date', access: serverOnly, admin: { hidden: true } },
+    { name: 'otpAttempts', type: 'number', defaultValue: 0, access: serverOnly, admin: { hidden: true } },
     {
       type: 'row',
       fields: [
@@ -89,8 +99,9 @@ export const Customers: CollectionConfig = {
         {
           type: 'row',
           fields: [
-            { name: 'product', type: 'relationship', relationTo: 'products', admin: { width: '60%' } },
+            { name: 'product', type: 'relationship', relationTo: 'products', admin: { width: '40%' } },
             { name: 'size', type: 'text', admin: { width: '20%' } },
+            { name: 'color', type: 'text', admin: { width: '20%' } },
             { name: 'quantity', type: 'number', defaultValue: 1, min: 1, admin: { width: '20%' } },
           ],
         },

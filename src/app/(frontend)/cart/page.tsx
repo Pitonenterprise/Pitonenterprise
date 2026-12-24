@@ -35,7 +35,7 @@ export default function CartPage() {
         {/* Line items */}
         <ul className="divide-y divide-line">
           {cart.map((item) => (
-            <li key={`${item.productId}-${item.size ?? ''}`} className="flex gap-4 py-6">
+            <li key={`${item.productId}-${item.size ?? ''}-${item.color ?? ''}`} className="flex gap-4 py-6">
               <Link href={`/products/${item.slug}`} className="shrink-0">
                 {item.image ? (
                   <Image src={item.image} alt={item.title} width={96} height={128} className="h-32 w-24 rounded-sm object-cover" />

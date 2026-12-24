@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { anyone, isAdmin } from '../access'
 import { generateAltText, isAiEnabled } from '../lib/ai'
 import { slugify } from '../fields/slug'
 
@@ -14,7 +15,11 @@ function filenameFromAlt(alt: string, originalName?: string): string {
 export const Media: CollectionConfig = {
   slug: 'media',
   access: {
-    read: () => true,
+    read: anyone,
+    // Explicit: Payload's default would let signed-in customers write media.
+    create: isAdmin,
+    update: isAdmin,
+    delete: isAdmin,
   },
   admin: {
     group: 'Catalog',

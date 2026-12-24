@@ -32,8 +32,8 @@ export default function TermsPage() {
 
       <h2>Payment</h2>
       <p>
-        We accept payment through our supported providers (such as card and wallet via Stripe, UPI
-        and cards via Razorpay, and Pay-on-Delivery where available). Payment must be completed
+        We accept payment through our supported providers (such as cards, UPI and
+        netbanking via Razorpay, and Pay-on-Delivery where available). Payment must be completed
         before an order is dispatched, except for Pay-on-Delivery orders.
       </p>
 

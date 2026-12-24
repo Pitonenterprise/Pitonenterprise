@@ -1,9 +1,9 @@
-import crypto from 'crypto'
 import { NextResponse } from 'next/server'
-import { getPayloadClient } from '@/lib/payload'
+import { isValidSignature, settleRazorpayOrder } from '@/lib/razorpayOrders'
 
-// Verifies a Razorpay payment signature after the popup completes, then marks the
-// order paid. (The webhook is a second, independent confirmation.)
+// Verifies a Razorpay payment signature after the popup completes, then marks the matching
+// order paid. (The webhook is a second, independent confirmation.) A bad signature changes
+// nothing: this endpoint is public, so it must not be able to fail someone's order.
 export async function POST(req: Request) {
   const secret = process.env.RAZORPAY_KEY_SECRET
   if (!secret) return NextResponse.json({ error: 'Razorpay not configured' }, { status: 400 })
@@ -12,7 +12,6 @@ export async function POST(req: Request) {
     razorpay_order_id?: string
     razorpay_payment_id?: string
     razorpay_signature?: string
-    orderNumber?: string
   }
   try {
     body = await req.json()
@@ -20,49 +19,24 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
   }
 
-  const { razorpay_order_id, razorpay_payment_id, razorpay_signature, orderNumber } = body
+  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = body
   if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
     return NextResponse.json({ error: 'Missing payment details' }, { status: 400 })
   }
-
-  const expected = crypto
-    .createHmac('sha256', secret)
-    .update(`${razorpay_order_id}|${razorpay_payment_id}`)
-    .digest('hex')
-
-  const valid =
-    expected.length === razorpay_signature.length &&
-    crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(razorpay_signature))
-
-  const payload = await getPayloadClient()
-  const found = await payload.find({
-    collection: 'orders',
-    where: { orderNumber: { equals: orderNumber } },
-    limit: 1,
-    overrideAccess: true,
-  })
-  const order = found.docs[0]
-
-  if (!valid) {
-    if (order) {
-      await payload.update({
-        collection: 'orders',
-        id: order.id,
-        overrideAccess: true,
-        data: { paymentStatus: 'failed' },
-      })
-    }
+  if (!isValidSignature(`${razorpay_order_id}|${razorpay_payment_id}`, razorpay_signature, secret)) {
     return NextResponse.json({ error: 'Payment verification failed' }, { status: 400 })
   }
 
-  if (order) {
-    await payload.update({
-      collection: 'orders',
-      id: order.id,
-      overrideAccess: true,
-      data: { paymentStatus: 'paid', providerRef: razorpay_payment_id },
-    })
+  try {
+    const result = await settleRazorpayOrder(razorpay_order_id, razorpay_payment_id)
+    if (result === 'paid' || result === 'already-paid') return NextResponse.json({ ok: true })
+  } catch (err) {
+    console.error(`[razorpay] could not confirm ${razorpay_payment_id}:`, err)
   }
-
-  return NextResponse.json({ ok: true })
+  return NextResponse.json(
+    {
+      error: `We received your payment but could not confirm the order yet. Please don't pay again. Contact us with payment ID ${razorpay_payment_id}.`,
+    },
+    { status: 409 },
+  )
 }
