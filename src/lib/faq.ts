@@ -35,6 +35,9 @@ const CUSTOMS: Faq = {
   a: 'Orders sent outside India may be charged import duty or tax by the destination country. This is not included in your order total and is paid by the person receiving the order.',
 }
 
+const STITCHING =
+  'If you would like us to stitch it for you, email us through our contact page with the product name and your measurements before you order.'
+
 const fingerprint = (text: string) => createHash('sha1').update(text.trim()).digest('hex').slice(0, 8)
 
 function blouseFaq(title: string, description: string): Faq | null {
@@ -42,14 +45,15 @@ function blouseFaq(title: string, description: string): Faq | null {
   if (!text.includes('blouse')) return null
   const kind = text.includes('contrast') ? 'contrast' : 'matching'
   const q = 'Is the blouse stitched?'
-  // "Unstitched" first: those descriptions also say the blouse is "shown stitched" on the model.
-  if (/unstitched/.test(text)) {
-    return { q, a: `No, you receive an unstitched ${kind} blouse piece, so a tailor can stitch it to your size. The stitched blouse in the photos is for display.` }
-  }
-  if (/stitched\s+blouse/.test(text)) {
+  // Blouses are unstitched unless the listing says "stitched blouse". Check "unstitched" first:
+  // those descriptions also say the blouse is "shown stitched" on the model.
+  if (!/unstitched/.test(text) && /\bstitched\s+blouse/.test(text)) {
     return { q, a: `Yes, this saree comes with a stitched ${kind} blouse. Please contact us for the blouse measurements before you order.` }
   }
-  return { q: 'Does this saree come with a blouse?', a: `Yes, it comes with a ${kind} blouse. Please contact us before you order if you need to know the stitching or size details.` }
+  return {
+    q,
+    a: `No, you receive an unstitched ${kind} blouse piece, so it can be made to your own size. The stitched blouse in the photos is for display. ${STITCHING}`,
+  }
 }
 
 // Questions for one product, always built from its current details. Designs we have written
@@ -135,7 +139,8 @@ export function shopFaqs(products: StoreProduct[]): Faq[] {
     ? [
         { q: 'How do I choose a saree for a wedding?', a: 'Look for richer work such as zari embroidery, sequins or beads with a wide border. For a day function or a smaller event, a printed or light hand work saree is more comfortable.' },
         ...rangeFaqs('saree', products),
-        { q: 'Do your sarees come with a blouse?', a: 'Our sarees come with a matching or contrast blouse. Some are stitched and some are unstitched pieces, so please check the product page.' },
+        { q: 'Do your sarees come with a blouse?', a: 'Yes. Most come with an unstitched blouse piece that can be made to your own size, and a few come with a stitched blouse. The product page tells you which one you get.' },
+        { q: 'Can you stitch the blouse for me?', a: 'Yes. Email us through our contact page with the product name and your measurements before you order, and we will reply with the details.' },
         PAYMENT,
         RETURNS,
       ]
@@ -160,6 +165,7 @@ export const SHIPPING_FAQS: Faq[] = [
 export const CONTACT_FAQS: Faq[] = [
   { q: 'What should I include when I ask about a product?', a: 'Send us the product name or Product ID (it starts with PE-) and the colour you like, so we can answer quickly.' },
   TRACKING,
+  { q: 'Can you stitch the blouse to my size?', a: 'Yes. Email us through our contact page with the product name and your measurements before you order, and we will reply with the details.' },
   { q: 'How do I start a return?', a: 'Send us your order number within 7 days of delivery and tell us what is wrong. We will explain the next step.' },
   PAYMENT,
 ]

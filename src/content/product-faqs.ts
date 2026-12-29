@@ -147,7 +147,7 @@ export const PRODUCT_FAQS: Record<string, { forText: string; faqs: Faq[] }> = {
   'paisley-floral-embroidered-saree-with-heavy-embroidered-blouse-and-pearl-tassels': {
     forText: '99059f85',
     faqs: [
-      { q: 'What does the blouse of this saree look like?', a: 'It is densely embroidered with a gold paisley and floral jaal. It has a square neckline, elbow sleeves, and pearl tassel drops along the hem and sleeve edge.' },
+      { q: 'What does the blouse of this saree look like?', a: 'It is densely embroidered with a gold paisley and floral jaal and finished with pearl tassel drops. In the photos it is styled with a square neckline and elbow sleeves.' },
       { q: 'What embroidery is on the saree?', a: 'Gold paisley and floral vine work on a wide scalloped border and the pallu, with small floral buttis across the body.' },
     ],
   },
@@ -155,7 +155,7 @@ export const PRODUCT_FAQS: Record<string, { forText: string; faqs: Faq[] }> = {
     forText: 'a51376a3',
     faqs: [
       { q: 'What is embroidered on the border of this saree?', a: 'Pink roses, green-gold leaves, gold sequin work and small birds, on a very wide border with rani pink piping along the scalloped edge.' },
-      { q: 'What does the rani pink blouse look like?', a: 'It has elbow sleeves and a round neckline trimmed with gold lace. A large floral motif sits in the centre, with small buttis around it and an embroidered bird on each sleeve.' },
+      { q: 'What does the rani pink blouse look like?', a: 'It has a large floral motif in the centre, small buttis around it, gold lace trim and an embroidered bird for each sleeve. In the photos it is styled with a round neckline and elbow sleeves.' },
     ],
   },
 }
