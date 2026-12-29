@@ -3,6 +3,7 @@ import { ContactForm } from '@/components/ContactForm'
 import { FaqSection } from '@/components/FaqSection'
 import { CONTACT_FAQS } from '@/lib/faq'
 import { getPayloadClient } from '@/lib/payload'
+import { SocialIcon } from '@/components/SocialIcon'
 import { getSocialLinks } from '@/lib/queries'
 
 export const revalidate = 300
@@ -71,8 +72,9 @@ export default async function ContactPage() {
                   href={l.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 block text-sm text-foreground hover:text-wine"
+                  className="mt-2 flex w-fit items-center gap-2 text-sm text-foreground hover:text-wine"
                 >
+                  <SocialIcon name={l.label} />
                   {l.label}
                 </a>
               ))}

@@ -24,7 +24,7 @@
   - Card and gallery photos request the right size instead of full-screen ones.
   - `/shipping` states the real flat rates (it promised free shipping that checkout never gave).
   - Social links from Admin → Settings show in the footer, contact page, `llms.txt` and structured data.
-    Instagram defaults to `piton_enterprise.co` when the setting is empty.
+    They have icons (`SocialIcon`). Instagram defaults to `piton_enterprise.co` when the setting is empty.
 - **SEO fields now work on products and collections.** The pages ignored them. Blank fields fall back to the
   title, description and first photo; product structured data uses the real description.
 - **SEO address fix.** The live `NEXT_PUBLIC_SERVER_URL` was a placeholder, so the sitemap, robots.txt, canonical
