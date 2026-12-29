@@ -42,16 +42,17 @@ export default async function Home() {
       {/* ===== Category strip ===== */}
       {categories.length > 0 && (
         <section className="border-y border-line bg-background">
-          <div className="mx-auto grid max-w-[1280px] grid-cols-2 md:flex">
+          {/* Phones: wrapping pills, so any number of categories looks tidy. Desktop: divided row. */}
+          <div className="mx-auto flex max-w-[1280px] flex-wrap justify-center gap-2.5 px-4 py-6 md:flex-nowrap md:gap-0 md:p-0">
             {categories.map((c, i) => (
               <Link
                 key={c.slug}
                 href={`/products/category/${c.slug}`}
-                className={`group flex flex-1 flex-col items-center gap-1 border-line px-6 py-10 text-center transition hover:bg-gold-soft/30 ${
-                  i % 2 === 0 ? 'max-md:border-r' : ''
-                } ${i < 2 ? 'max-md:border-b' : ''} ${i > 0 ? 'md:border-l' : ''}`}
+                className={`group rounded-full border border-gold/40 bg-white px-4 py-2.5 text-center transition hover:bg-gold-soft/30 md:flex md:flex-1 md:flex-col md:items-center md:rounded-none md:border-0 md:border-line md:bg-transparent md:px-6 md:py-10 ${
+                  i > 0 ? 'md:border-l' : ''
+                }`}
               >
-                <span className="font-display text-2xl text-foreground transition group-hover:text-wine">
+                <span className="font-display text-base text-foreground transition group-hover:text-wine md:text-2xl">
                   {c.title}
                 </span>
               </Link>
