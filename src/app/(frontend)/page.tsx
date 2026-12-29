@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ProductCard } from '@/components/ProductCard'
+import { FaqSection } from '@/components/FaqSection'
 import { HeroBanner } from '@/components/HeroBanner'
 import { getCategories, getFeaturedByCategory, getSocialLinks } from '@/lib/queries'
 import { getPayloadClient } from '@/lib/payload'
+import { HOME_FAQS } from '@/lib/faq'
 import { jsonLd } from '@/lib/seo'
 import { SITE_URL } from '@/lib/site'
 
@@ -124,6 +126,8 @@ export default async function Home() {
           </div>
         </section>
       ))}
+
+      <FaqSection faqs={HOME_FAQS} className="px-6 pb-16 pt-4 md:px-8 md:pb-20" />
 
       {/* ===== Trust strip ===== */}
       <section className="border-t border-line">

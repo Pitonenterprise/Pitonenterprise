@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { FaqSection } from '@/components/FaqSection'
 import { ProductBuyArea } from '@/components/ProductBuyArea'
 import { ProductCard } from '@/components/ProductCard'
 import { getProductBySlug, getProducts, type StoreProduct } from '@/lib/queries'
+import { productFaqs } from '@/lib/faq'
 import { toMetaDescription } from '@/lib/format'
 import { breadcrumbLd, jsonLd, OFFER_POLICIES, pageTitle } from '@/lib/seo'
 import { SITE_URL } from '@/lib/site'
@@ -179,6 +181,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </dl>
         </div>
       </ProductBuyArea>
+
+      <FaqSection faqs={productFaqs(product)} className="mt-20" />
 
       {/* Related */}
       {related.length > 0 && (

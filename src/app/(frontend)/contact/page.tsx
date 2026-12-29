@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { ContactForm } from '@/components/ContactForm'
+import { FaqSection } from '@/components/FaqSection'
+import { CONTACT_FAQS } from '@/lib/faq'
 import { getPayloadClient } from '@/lib/payload'
 
 export const revalidate = 300
@@ -73,6 +75,8 @@ export default async function ContactPage() {
           </div>
         </aside>
       </div>
+
+      <FaqSection faqs={CONTACT_FAQS} className="mt-20" />
     </main>
   )
 }

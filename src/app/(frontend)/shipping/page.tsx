@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { LegalPage } from '@/components/LegalPage'
 import { INDIA_SHIPPING_INR, INTERNATIONAL_SHIPPING_INR } from '@/lib/shipping'
+import { FaqSection } from '@/components/FaqSection'
+import { SHIPPING_FAQS } from '@/lib/faq'
 
 export const metadata: Metadata = {
   title: 'Worldwide Shipping & Returns',
@@ -12,6 +14,7 @@ export const metadata: Metadata = {
 
 export default function ShippingPage() {
   return (
+    <>
     <LegalPage title="Worldwide Shipping & Returns" updated="20 June 2026">
       <p>
         We ship our handcrafted pieces to customers around the world. Every order is packed with
@@ -74,5 +77,7 @@ export default function ShippingPage() {
         <Link href="/contact">contact page</Link>, we&apos;re happy to help.
       </p>
     </LegalPage>
+    <FaqSection faqs={SHIPPING_FAQS} className="px-6 pb-20 md:px-8" />
+    </>
   )
 }

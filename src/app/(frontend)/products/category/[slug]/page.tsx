@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ProductListing } from '@/components/ProductListing'
 import { getCategories, getCategoryBySlug, getProducts } from '@/lib/queries'
+import { categoryFaqs } from '@/lib/faq'
 import { listingMetadata, parsePage } from '@/lib/seo'
 
 export const revalidate = 120
@@ -56,6 +57,8 @@ export default async function CategoryPage({
 
   const { products, totalPages, totalDocs } = await getProducts({ categorySlug: slug, sort, page })
   if (page > 1 && page > totalPages) notFound()
+  // The FAQ describes the whole range, not just this page of results.
+  const all = totalPages > 1 ? (await getProducts({ categorySlug: slug, limit: 500 })).products : products
 
   return (
     <ProductListing
@@ -67,6 +70,7 @@ export default async function CategoryPage({
       totalPages={totalPages}
       basePath={`/products/category/${slug}`}
       sort={sort}
+      faqs={categoryFaqs(slug, category.title, all)}
     />
   )
 }

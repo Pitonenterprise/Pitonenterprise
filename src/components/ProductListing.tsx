@@ -1,6 +1,8 @@
 import Link from 'next/link'
+import { FaqSection } from './FaqSection'
 import { ProductCard } from './ProductCard'
 import { SortSelect } from './SortSelect'
+import type { Faq } from '@/lib/faq'
 import type { StoreProduct } from '@/lib/queries'
 import { breadcrumbLd, jsonLd } from '@/lib/seo'
 
@@ -14,6 +16,7 @@ export function ProductListing({
   totalPages,
   basePath,
   sort,
+  faqs = [],
 }: {
   eyebrow?: string
   title: string
@@ -24,6 +27,7 @@ export function ProductListing({
   totalPages: number
   basePath: string
   sort: string
+  faqs?: Faq[]
 }) {
   const pageLink = (p: number) => `${basePath}?sort=${sort}&page=${p}`
 
@@ -77,6 +81,8 @@ export function ProductListing({
           ))}
         </nav>
       )}
+
+      {page === 1 && <FaqSection faqs={faqs} className="mt-20" />}
     </main>
   )
 }
