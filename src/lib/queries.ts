@@ -189,20 +189,23 @@ export const getCollectionBySlug = cache(async (slug: string): Promise<StoreColl
   return res.docs[0] ? mapCollection(res.docs[0]) : null
 })
 
-// Social profiles from Admin → Settings. Only full https links are used.
+const INSTAGRAM_URL = 'https://www.instagram.com/piton_enterprise.co'
+
+// Social profiles from Admin → Settings. Only full https links are used. Instagram falls back
+// to our known profile when the setting is empty.
 export const getSocialLinks = cache(async (): Promise<{ label: string; href: string }[]> => {
   try {
     const payload = await getPayloadClient()
     const s: Record<string, any> = await payload.findGlobal({ slug: 'settings', depth: 0, overrideAccess: true })
     return [
-      { label: 'Instagram', href: s.instagram },
+      { label: 'Instagram', href: s.instagram || INSTAGRAM_URL },
       { label: 'Facebook', href: s.facebook },
       { label: 'Pinterest', href: s.pinterest },
     ]
       .map((l) => ({ ...l, href: String(l.href || '').trim() }))
       .filter((l) => /^https:\/\//i.test(l.href))
   } catch {
-    return []
+    return [{ label: 'Instagram', href: INSTAGRAM_URL }]
   }
 })
 

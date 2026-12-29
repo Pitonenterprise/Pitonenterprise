@@ -1,4 +1,4 @@
-import { getCategories, getProducts } from '@/lib/queries'
+import { getCategories, getProducts, getSocialLinks } from '@/lib/queries'
 import { INDIA_SHIPPING_INR, INTERNATIONAL_SHIPPING_INR } from '@/lib/shipping'
 import { SITE_URL } from '@/lib/site'
 
@@ -6,7 +6,11 @@ export const dynamic = 'force-dynamic'
 
 // Plain-text summary of the store for AI tools (https://llmstxt.org).
 export async function GET() {
-  const [categories, { products }] = await Promise.all([getCategories(), getProducts({ limit: 500 })])
+  const [categories, { products }, socialLinks] = await Promise.all([
+    getCategories(),
+    getProducts({ limit: 500 }),
+    getSocialLinks(),
+  ])
   const stocked = new Set(products.map((p) => p.categorySlug))
   const text = [
     '# Piton Enterprise',
@@ -29,6 +33,7 @@ export async function GET() {
     `- [Shipping and returns](${SITE_URL}/shipping)`,
     `- [Our story](${SITE_URL}/about)`,
     `- [Contact](${SITE_URL}/contact)`,
+    ...socialLinks.map((l) => `- [${l.label}](${l.href})`),
     '',
   ].join('\n')
   return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })

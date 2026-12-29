@@ -3,6 +3,7 @@ import { ContactForm } from '@/components/ContactForm'
 import { FaqSection } from '@/components/FaqSection'
 import { CONTACT_FAQS } from '@/lib/faq'
 import { getPayloadClient } from '@/lib/payload'
+import { getSocialLinks } from '@/lib/queries'
 
 export const revalidate = 300
 
@@ -23,7 +24,7 @@ async function getSettings() {
 }
 
 export default async function ContactPage() {
-  const settings = await getSettings()
+  const [settings, socialLinks] = await Promise.all([getSettings(), getSocialLinks()])
   const email = settings?.supportEmail || 'pitonenterprise3240@gmail.com'
   const whatsapp = settings?.whatsapp
 
@@ -59,6 +60,22 @@ export default async function ContactPage() {
               >
                 {whatsapp}
               </a>
+            </div>
+          )}
+          {socialLinks.length > 0 && (
+            <div>
+              <h2 className="text-[11px] uppercase tracking-[3px] text-gold">Follow us</h2>
+              {socialLinks.map((l) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 block text-sm text-foreground hover:text-wine"
+                >
+                  {l.label}
+                </a>
+              ))}
             </div>
           )}
           <div>
