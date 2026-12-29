@@ -7,6 +7,8 @@
   the new shape trims the bars. Homepage sections show up to 4 products in 4 columns on desktop.
 - **Softer look.** Cards have a thin border (gold on hover); page background is a lighter cream (`#fcf9f4`).
 - **Header.** Menu items now line up vertically.
+- **Phone menu** (`MobileMenu`): ☰ opens Shop, categories, Collections, About, Account, Wishlist and currency.
+  On phones the header keeps only menu, logo, search and cart.
 - **Homepage categories on phones** are wrapping pill buttons instead of an uneven 2-column grid.
 - **Row Level Security** enabled on every `public` table (`Doc/migrations/2026-12-29-enable-rls.sql`,
   already applied to live). Run it again after adding tables.

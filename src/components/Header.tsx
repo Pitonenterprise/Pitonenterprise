@@ -1,15 +1,18 @@
 import Link from 'next/link'
 import { CartBadge } from './CartBadge'
 import { CurrencySwitcher } from './CurrencySwitcher'
+import { MobileMenu } from './MobileMenu'
 import { getCategories, getCollections } from '@/lib/queries'
 
 function IconButton({
   label,
   href,
+  className = '',
   children,
 }: {
   label: string
   href: string
+  className?: string
   children: React.ReactNode
 }) {
   return (
@@ -17,7 +20,7 @@ function IconButton({
       href={href}
       aria-label={label}
       title={label}
-      className="text-foreground/80 transition hover:text-wine"
+      className={`text-foreground/80 transition hover:text-wine ${className}`}
     >
       {children}
     </Link>
@@ -72,6 +75,8 @@ function NavDropdown({
 export async function Header() {
   // Categories + collections are pulled live from the CMS, so the nav always matches the store.
   const [categories, collections] = await Promise.all([getCategories(), getCollections()])
+  const categoryItems = categories.map((c) => ({ label: c.title, href: `/products/category/${c.slug}` }))
+  const collectionItems = collections.map((c) => ({ label: c.title, href: `/collections/${c.slug}` }))
 
   return (
     <>
@@ -82,7 +87,10 @@ export async function Header() {
 
       {/* Sticky header */}
       <header className="sticky top-0 z-50 border-b border-line bg-background/92 backdrop-blur-[10px] print:hidden">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-2 items-center gap-6 px-5 py-4 md:grid-cols-[1fr_auto_1fr] md:px-8">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 py-4 md:gap-6 md:px-8">
+          {/* Menu button (phones) */}
+          <MobileMenu categories={categoryItems} collections={collectionItems} />
+
           {/* Left nav (desktop) */}
           <nav className="hidden items-center gap-[26px] md:flex">
             <Link href="/" className={linkClass}>
@@ -92,19 +100,13 @@ export async function Header() {
             <NavDropdown
               label="Shop"
               href="/products"
-              items={categories.map((c) => ({
-                label: c.title,
-                href: `/products/category/${c.slug}`,
-              }))}
+              items={categoryItems}
             />
 
             <NavDropdown
               label="Collections"
               href="/collections"
-              items={collections.map((c) => ({
-                label: c.title,
-                href: `/collections/${c.slug}`,
-              }))}
+              items={collectionItems}
             />
 
             <Link href="/about" className={linkClass}>
@@ -113,7 +115,7 @@ export async function Header() {
           </nav>
 
           {/* Logo (centered) */}
-          <Link href="/" className="text-center leading-none md:justify-self-center">
+          <Link href="/" className="justify-self-center text-center leading-none">
             <div className="font-display text-[27px] tracking-[1px] text-wine">Piton</div>
             <div className="mt-0.5 text-[9.5px] uppercase tracking-[5px] text-gold">
               Enterprise
@@ -122,20 +124,23 @@ export async function Header() {
 
           {/* Right icons */}
           <div className="flex items-center justify-end gap-5">
-            <CurrencySwitcher />
+            {/* On phones, currency, account and wishlist live in the menu */}
+            <div className="hidden md:block">
+              <CurrencySwitcher />
+            </div>
             <IconButton label="Search" href="/search">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <circle cx="11" cy="11" r="7" />
                 <path d="m21 21-4.3-4.3" strokeLinecap="round" />
               </svg>
             </IconButton>
-            <IconButton label="Account" href="/account">
+            <IconButton label="Account" href="/account" className="hidden md:block">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <circle cx="12" cy="8" r="4" />
                 <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" strokeLinecap="round" />
               </svg>
             </IconButton>
-            <IconButton label="Wishlist" href="/wishlist">
+            <IconButton label="Wishlist" href="/wishlist" className="hidden md:block">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <path d="M12 20S3.5 14.5 3.5 8.8A4.3 4.3 0 0 1 12 6a4.3 4.3 0 0 1 8.5 2.8C20.5 14.5 12 20 12 20Z" strokeLinejoin="round" />
               </svg>

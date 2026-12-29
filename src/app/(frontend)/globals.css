@@ -30,6 +30,11 @@ body {
   color: var(--foreground);
 }
 
+/* No page scrolling behind the open phone menu */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 ::selection {
   background: var(--wine);
   color: #fff;
