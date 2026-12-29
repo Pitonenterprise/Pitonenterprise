@@ -7,6 +7,7 @@
   the new shape trims the bars. Homepage sections show up to 4 products in 4 columns on desktop.
 - **Softer look.** Cards have a thin border (gold on hover); page background is a lighter cream (`#fcf9f4`).
 - **Header.** Menu items now line up vertically.
+- **Flipkart rating** shown on home and About; edit it in `src/content/marketplace.ts` (add the shop link there).
 - **FAQs** on home, shop, categories, stocked collections, products, shipping and contact, with FAQPage data.
   Built in `src/lib/faq.ts` from live product details; written answers per design are in `src/content/product-faqs.ts`
   and are skipped if that product's description changes. Policy answers must match `/shipping` and `/terms`.

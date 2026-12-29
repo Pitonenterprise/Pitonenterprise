@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ProductCard } from '@/components/ProductCard'
 import { FaqSection } from '@/components/FaqSection'
 import { HeroBanner } from '@/components/HeroBanner'
+import { FLIPKART } from '@/content/marketplace'
 import { getCategories, getFeaturedByCategory, getSocialLinks } from '@/lib/queries'
 import { getPayloadClient } from '@/lib/payload'
 import { HOME_FAQS } from '@/lib/faq'
@@ -131,11 +132,12 @@ export default async function Home() {
 
       {/* ===== Trust strip ===== */}
       <section className="border-t border-line">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-6 px-6 py-12 text-center md:grid-cols-3 md:px-8">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-6 px-6 py-12 text-center sm:grid-cols-2 md:px-8 lg:grid-cols-4">
           {[
             { t: 'Worldwide Shipping', d: 'Delivered to 60+ countries' },
             { t: 'Artisan Crafted', d: 'Directly from master weavers' },
             { t: 'Easy 7-Day Returns', d: 'Shop with confidence' },
+            { t: `Rated ${FLIPKART.rating} on Flipkart`, d: `${FLIPKART.shop}, selling there for ${FLIPKART.years} years` },
           ].map((x) => (
             <div key={x.t}>
               <h3 className="font-display text-xl text-wine">{x.t}</h3>

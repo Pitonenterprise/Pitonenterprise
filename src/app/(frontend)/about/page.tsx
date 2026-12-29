@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { FLIPKART } from '@/content/marketplace'
 
 export const metadata: Metadata = {
   title: 'Our Story',
@@ -77,6 +78,18 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
+
+        <p className="mt-10 border-t border-line pt-8 leading-[1.9] text-foreground/75">
+          You can also find us on Flipkart as{' '}
+          {FLIPKART.url ? (
+            <a href={FLIPKART.url} target="_blank" rel="noopener noreferrer" className="text-wine underline underline-offset-4">
+              {FLIPKART.shop}
+            </a>
+          ) : (
+            <strong className="font-medium text-foreground">{FLIPKART.shop}</strong>
+          )}
+          , where our shop is rated {FLIPKART.rating} after {FLIPKART.years} years of selling.
+        </p>
 
         <div className="mt-14 flex flex-wrap gap-3">
           <Link
