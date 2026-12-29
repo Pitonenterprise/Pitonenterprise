@@ -1,4 +1,4 @@
-import { BLOG_POSTS } from '@/content/blog'
+import { getPosts } from '@/content/blog'
 import { getCategories, getProducts, getSocialLinks } from '@/lib/queries'
 import { INDIA_SHIPPING_INR, INTERNATIONAL_SHIPPING_INR } from '@/lib/shipping'
 import { SITE_URL } from '@/lib/site'
@@ -31,7 +31,7 @@ export async function GET() {
     ),
     '',
     '## Guides',
-    ...BLOG_POSTS.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description}`),
+    ...getPosts().map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description}`),
     '',
     '## Information',
     `- [Shipping and returns](${SITE_URL}/shipping)`,

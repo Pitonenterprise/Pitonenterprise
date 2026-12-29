@@ -3,10 +3,12 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { FaqSection } from '@/components/FaqSection'
 import { ProductCard } from '@/components/ProductCard'
-import { getPost } from '@/content/blog'
+import { getPost, getPosts } from '@/content/blog'
 import { convertFromInr, formatDay, formatMoney } from '@/lib/format'
+import { Markdown, splitFaq } from '@/lib/markdown'
 import { getProducts } from '@/lib/queries'
 import { breadcrumbLd, jsonLd, pageTitle } from '@/lib/seo'
+import { INDIA_SHIPPING_INR, INTERNATIONAL_SHIPPING_INR } from '@/lib/shipping'
 import { SITE_URL } from '@/lib/site'
 
 // Prices and products are read live.
@@ -47,8 +49,16 @@ export default async function BlogPostPage({ params }: Props) {
     priceRange: prices.length
       ? `from ${formatMoney(min)} to ${formatMoney(max)} (about ${usd(min)} to ${usd(max)})`
       : 'at the prices shown on each product page',
+    shippingAbroad: `${formatMoney(INTERNATIONAL_SHIPPING_INR)} (about ${usd(INTERNATIONAL_SHIPPING_INR)})`,
   }
-  const featured = post.productSlugs.flatMap((slug) => products.find((p) => p.slug === slug) ?? [])
+  const featured = post.productSlugs
+    ? post.productSlugs.flatMap((slug) => products.find((p) => p.slug === slug) ?? [])
+    : products.filter((p) => p.categorySlug === post.productCategory).slice(0, 4)
+  const more = getPosts().filter((p) => p.slug !== post.slug).slice(0, 3)
+  const parsed =
+    'markdown' in post
+      ? splitFaq(post.markdown.replaceAll('{{priceRange}}', facts.priceRange).replaceAll('{{shippingAbroad}}', facts.shippingAbroad))
+      : null
   const url = `${SITE_URL}/blog/${post.slug}`
   const publisher = { '@type': 'Organization', name: 'Piton Enterprise', url: SITE_URL, logo: `${SITE_URL}/logo.png` }
   const article = {
@@ -88,14 +98,24 @@ export default async function BlogPostPage({ params }: Props) {
           </p>
         </header>
         <div className="space-y-5 text-foreground/75 [&_a]:text-wine [&_a]:underline [&_a]:underline-offset-4 [&_h2]:pt-5 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:leading-snug [&_h2]:text-foreground [&_li]:leading-[1.8] [&_ol]:list-decimal [&_ol]:space-y-3 [&_ol]:pl-5 [&_p]:leading-[1.85] [&_strong]:font-medium [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5">
-          {post.body(facts)}
+          {'body' in post && post.body(facts)}
+          {parsed && (
+            <>
+              <Markdown text={parsed.text} />
+              <p className="border-t border-line pt-6">
+                Our sarees currently run {facts.priceRange}. Delivery is a flat {formatMoney(INDIA_SHIPPING_INR)} per order
+                within India and {facts.shippingAbroad} to other countries. See{' '}
+                <Link href="/shipping">shipping and returns</Link> for delivery times and return conditions.
+              </p>
+            </>
+          )}
         </div>
       </article>
 
       {featured.length > 0 && (
         <section aria-labelledby="featured-heading" className="mx-auto mt-16 max-w-[1280px] px-6 md:px-8">
           <h2 id="featured-heading" className="text-center font-display text-2xl text-foreground md:text-3xl">
-            {post.productsHeading}
+            {post.productsHeading ?? 'Sarees you may like'}
           </h2>
           <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">
             {featured.map((p) => <ProductCard key={p.slug} product={p} />)}
@@ -103,7 +123,20 @@ export default async function BlogPostPage({ params }: Props) {
         </section>
       )}
 
-      <FaqSection faqs={post.faqs(facts)} className="mt-16 px-6 md:px-8" />
+      <FaqSection faqs={'faqs' in post ? post.faqs(facts) : (parsed?.faqs ?? [])} className="mt-16 px-6 md:px-8" />
+
+      {more.length > 0 && (
+        <nav aria-labelledby="more-heading" className="mx-auto mt-16 max-w-[800px] px-6 md:px-8">
+          <h2 id="more-heading" className="font-display text-2xl text-foreground">More saree guides</h2>
+          <ul className="mt-4 divide-y divide-line border-y border-line">
+            {more.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/blog/${p.slug}`} className="block py-4 leading-snug transition hover:text-wine">{p.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </main>
   )
 }

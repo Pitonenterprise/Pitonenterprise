@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { INDIA_SHIPPING_INR, INTERNATIONAL_SHIPPING_INR } from '@/lib/shipping'
 import { convertFromInr, formatMoney } from '@/lib/format'
-import type { BlogPost } from '.'
+import type { BlogPost } from './types'
 
 const abroad = `${formatMoney(INTERNATIONAL_SHIPPING_INR)} (about $${Math.round(convertFromInr(INTERNATIONAL_SHIPPING_INR, 'USD'))})`
 
