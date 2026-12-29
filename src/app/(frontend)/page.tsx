@@ -1,10 +1,15 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ProductCard } from '@/components/ProductCard'
 import { HeroBanner } from '@/components/HeroBanner'
-import { getCategories, getFeaturedByCategory } from '@/lib/queries'
+import { getCategories, getFeaturedByCategory, getSocialLinks } from '@/lib/queries'
 import { getPayloadClient } from '@/lib/payload'
+import { jsonLd } from '@/lib/seo'
+import { SITE_URL } from '@/lib/site'
 
 export const revalidate = 120 // ISR, fast, SEO-friendly catalog pages
+
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 type Slide = { url: string; alt: string }
 
@@ -28,16 +33,51 @@ async function getHeroImages(): Promise<Slide[]> {
 }
 
 export default async function Home() {
-  const [categories, sections, heroImages] = await Promise.all([
+  const [categories, sections, heroImages, socialLinks] = await Promise.all([
     getCategories(),
     getFeaturedByCategory(),
     getHeroImages(),
+    getSocialLinks(),
   ])
+
+  const storeLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'OnlineStore',
+        '@id': `${SITE_URL}/#store`,
+        name: 'Piton Enterprise',
+        url: SITE_URL,
+        logo: `${SITE_URL}/logo.png`,
+        foundingDate: '2006',
+        ...(socialLinks.length ? { sameAs: socialLinks.map((l) => l.href) } : {}),
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        name: 'Piton Enterprise',
+        url: SITE_URL,
+        publisher: { '@id': `${SITE_URL}/#store` },
+      },
+    ],
+  }
 
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(storeLd)} />
+
       {/* ===== Hero banner (full-width horizontal carousel) ===== */}
       <HeroBanner images={heroImages} />
+
+      {/* ===== Page heading ===== */}
+      <section className="mx-auto max-w-[760px] px-6 py-10 text-center md:py-14">
+        <h1 className="font-display text-3xl text-foreground md:text-[42px] md:leading-tight">
+          Handcrafted Indian Sarees
+        </h1>
+        <p className="mt-3 text-[15px] leading-relaxed text-foreground/70">
+          Embroidered, printed, hand work and beads work sarees, shipped worldwide.
+        </p>
+      </section>
 
       {/* ===== Category strip ===== */}
       {categories.length > 0 && (

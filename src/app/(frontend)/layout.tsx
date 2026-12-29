@@ -29,15 +29,16 @@ const siteUrl = SITE_URL
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${storeName}, Handcrafted Sarees, Kurtis & Lehengas`,
-    template: `%s, ${storeName}`,
+    default: `Handcrafted Indian Sarees Online | ${storeName}`,
+    template: `%s | ${storeName}`,
   },
   description:
-    'Discover handcrafted sarees, kurtis, lehengas and western wear. Worldwide shipping, premium fabrics, timeless designs.',
+    'Shop handcrafted Indian sarees online: embroidered, printed, hand work and beads work designs with matching blouses. Shipped across India and worldwide.',
   openGraph: {
     type: 'website',
     siteName: storeName,
   },
+  twitter: { card: 'summary_large_image' },
 }
 
 export default function FrontendLayout({

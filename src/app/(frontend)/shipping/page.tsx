@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { LegalPage } from '@/components/LegalPage'
+import { INDIA_SHIPPING_INR, INTERNATIONAL_SHIPPING_INR } from '@/lib/shipping'
 
 export const metadata: Metadata = {
   title: 'Worldwide Shipping & Returns',
   description:
-    'How Piton Enterprise ships handcrafted sarees, kurtis and lehengas worldwide, processing times, delivery estimates, costs, customs, tracking, and our 7-day return policy.',
+    'How Piton Enterprise ships handcrafted sarees worldwide, processing times, delivery estimates, costs, customs, tracking, and our 7-day return policy.',
   alternates: { canonical: '/shipping' },
 }
 
@@ -36,8 +37,8 @@ export default function ShippingPage() {
 
       <h2>Shipping costs</h2>
       <ul>
-        <li>Enjoy free shipping on orders over the threshold shown at checkout.</li>
-        <li>A flat shipping fee applies to orders below that threshold, calculated at checkout.</li>
+        <li>India: flat ₹{INDIA_SHIPPING_INR.toLocaleString('en-IN')} per order</li>
+        <li>All other countries: flat ₹{INTERNATIONAL_SHIPPING_INR.toLocaleString('en-IN')} per order</li>
         <li>Your exact shipping cost is always shown before you pay.</li>
       </ul>
 

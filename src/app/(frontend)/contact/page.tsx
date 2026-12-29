@@ -7,7 +7,7 @@ export const revalidate = 300
 export const metadata: Metadata = {
   title: 'Contact Us',
   description:
-    'Get in touch with Piton Enterprise, questions about our handcrafted sarees, kurtis and lehengas, orders, or visiting our shop.',
+    'Get in touch with Piton Enterprise, questions about our handcrafted sarees, orders, or visiting our shop.',
   alternates: { canonical: '/contact' },
 }
 

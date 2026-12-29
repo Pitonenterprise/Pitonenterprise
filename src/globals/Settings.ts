@@ -60,7 +60,7 @@ export const Settings: GlobalConfig = {
       type: 'collapsible',
       label: 'Social',
       fields: [
-        { name: 'instagram', type: 'text' },
+        { name: 'instagram', type: 'text', admin: { description: 'Full link, e.g. https://www.instagram.com/yourname. Shown in the footer and shared with Google.' } },
         { name: 'facebook', type: 'text' },
         { name: 'pinterest', type: 'text' },
       ],

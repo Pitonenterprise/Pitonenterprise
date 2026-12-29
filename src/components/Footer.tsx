@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { getCategories } from '@/lib/queries'
+import { getCategories, getSocialLinks } from '@/lib/queries'
 
 const STATIC_COLUMNS = [
   {
@@ -21,7 +21,7 @@ const STATIC_COLUMNS = [
 
 export async function Footer() {
   // Shop column is built from live categories so it always matches the store.
-  const categories = await getCategories()
+  const [categories, socialLinks] = await Promise.all([getCategories(), getSocialLinks()])
   const shopColumn = {
     title: 'Shop',
     links: [
@@ -71,6 +71,17 @@ export async function Footer() {
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-gold-soft/60">
             Handcrafted sarees, kurtis & lehengas, woven for women everywhere.
           </p>
+          {socialLinks.length > 0 && (
+            <ul className="mt-4 flex flex-wrap gap-4">
+              {socialLinks.map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-sm text-gold-soft/75 transition hover:text-white">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         {COLUMNS.map((col) => (
           <div key={col.title}>

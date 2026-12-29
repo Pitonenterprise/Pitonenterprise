@@ -35,6 +35,7 @@ export function ProductGallery({
           alt={valid[active].alt || title}
           width={900}
           height={1200}
+          sizes="(min-width: 1280px) 580px, (min-width: 768px) 46vw, 92vw"
           priority
           className="aspect-[3/4] w-full object-cover"
         />

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ProductCard } from './ProductCard'
 import { SortSelect } from './SortSelect'
 import type { StoreProduct } from '@/lib/queries'
+import { breadcrumbLd, jsonLd } from '@/lib/seo'
 
 export function ProductListing({
   eyebrow,
@@ -28,6 +29,10 @@ export function ProductListing({
 
   return (
     <main className="mx-auto max-w-[1280px] px-6 py-12 md:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(breadcrumbLd([{ name: 'Home', path: '/' }, { name: title, path: basePath }]))}
+      />
       <header className="mb-8 border-b border-line pb-6">
         {eyebrow && <p className="text-[11px] uppercase tracking-[4px] text-gold">{eyebrow}</p>}
         <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
@@ -47,11 +52,14 @@ export function ProductListing({
       {products.length === 0 ? (
         <p className="py-20 text-center text-muted">No products found.</p>
       ) : (
-        <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
-          {products.map((p) => (
-            <ProductCard key={p.slug} product={p} />
-          ))}
-        </div>
+        <section aria-labelledby="product-list">
+          <h2 id="product-list" className="sr-only">Products</h2>
+          <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+            {products.map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}
+          </div>
+        </section>
       )}
 
       {totalPages > 1 && (

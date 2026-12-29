@@ -1,27 +1,37 @@
 import type { Metadata } from 'next'
 import { ProductListing } from '@/components/ProductListing'
+import { notFound } from 'next/navigation'
 import { getProducts } from '@/lib/queries'
+import { listingMetadata, parsePage } from '@/lib/seo'
 
 export const revalidate = 120
 
-export const metadata: Metadata = {
-  title: 'Shop All',
-  description: 'Browse all handcrafted sarees, kurtis, lehengas and western wear.',
-}
-
 type SP = { sort?: string; page?: string }
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<SP> }): Promise<Metadata> {
+  const { totalDocs } = await getProducts({ limit: 1 })
+  return listingMetadata({
+    title: 'Shop All Sarees',
+    description:
+      'Browse every Piton Enterprise saree: embroidered, printed, hand work and beads work designs with matching or stitched blouses. Shipped worldwide.',
+    path: '/products',
+    page: parsePage((await searchParams).page),
+    totalDocs,
+  })
+}
 
 export default async function ProductsPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
   const sort = (sp.sort as 'newest' | 'price-asc' | 'price-desc') || 'newest'
-  const page = Math.max(1, parseInt(sp.page || '1', 10) || 1)
+  const page = parsePage(sp.page)
 
   const { products, totalPages, totalDocs } = await getProducts({ sort, page })
+  if (page > 1 && page > totalPages) notFound()
 
   return (
     <ProductListing
       eyebrow="The Collection"
-      title="Shop All"
+      title="Shop All Sarees"
       products={products}
       totalDocs={totalDocs}
       page={page}

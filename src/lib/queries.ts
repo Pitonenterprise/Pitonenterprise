@@ -189,6 +189,23 @@ export const getCollectionBySlug = cache(async (slug: string): Promise<StoreColl
   return res.docs[0] ? mapCollection(res.docs[0]) : null
 })
 
+// Social profiles from Admin → Settings. Only full https links are used.
+export const getSocialLinks = cache(async (): Promise<{ label: string; href: string }[]> => {
+  try {
+    const payload = await getPayloadClient()
+    const s: Record<string, any> = await payload.findGlobal({ slug: 'settings', depth: 0, overrideAccess: true })
+    return [
+      { label: 'Instagram', href: s.instagram },
+      { label: 'Facebook', href: s.facebook },
+      { label: 'Pinterest', href: s.pinterest },
+    ]
+      .map((l) => ({ ...l, href: String(l.href || '').trim() }))
+      .filter((l) => /^https:\/\//i.test(l.href))
+  } catch {
+    return []
+  }
+})
+
 type ProductQuery = {
   categorySlug?: string
   collectionSlug?: string

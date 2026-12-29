@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Our Story',
   description:
-    'Since 2006, Piton Enterprise has grown from a single artisan to a team of 50 skilled workers, with its own manufacturing unit and retail shop, handcrafting sarees, kurtis and lehengas.',
+    'Since 2006, Piton Enterprise has grown from one artisan to a team of 50 skilled workers with its own manufacturing unit and retail shop.',
   alternates: { canonical: '/about' },
 }
 

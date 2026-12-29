@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ProductListing } from '@/components/ProductListing'
 import { getCollections, getCollectionBySlug, getProducts } from '@/lib/queries'
+import { listingMetadata, parsePage } from '@/lib/seo'
 
 export const revalidate = 120
 
@@ -14,22 +15,27 @@ export async function generateStaticParams() {
   }
 }
 
+type SP = { sort?: string; page?: string }
+
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>
+  searchParams: Promise<SP>
 }): Promise<Metadata> {
   const { slug } = await params
   const collection = await getCollectionBySlug(slug)
   if (!collection) return {}
-  return {
+  const { totalDocs } = await getProducts({ collectionSlug: slug, limit: 1 })
+  return listingMetadata({
     title: collection.seoTitle || collection.title,
     description: collection.seoDescription || collection.description || `Shop the ${collection.title} collection at Piton Enterprise.`,
-    alternates: { canonical: `/collections/${collection.slug}` },
-  }
+    path: `/collections/${collection.slug}`,
+    page: parsePage((await searchParams).page),
+    totalDocs,
+  })
 }
-
-type SP = { sort?: string; page?: string }
 
 export default async function CollectionPage({
   params,
@@ -44,9 +50,10 @@ export default async function CollectionPage({
 
   const sp = await searchParams
   const sort = (sp.sort as 'newest' | 'price-asc' | 'price-desc') || 'newest'
-  const page = Math.max(1, parseInt(sp.page || '1', 10) || 1)
+  const page = parsePage(sp.page)
 
   const { products, totalPages, totalDocs } = await getProducts({ collectionSlug: slug, sort, page })
+  if (page > 1 && page > totalPages) notFound()
 
   return (
     <ProductListing

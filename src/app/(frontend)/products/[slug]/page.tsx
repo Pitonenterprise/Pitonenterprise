@@ -5,6 +5,7 @@ import { ProductBuyArea } from '@/components/ProductBuyArea'
 import { ProductCard } from '@/components/ProductCard'
 import { getProductBySlug, getProducts, type StoreProduct } from '@/lib/queries'
 import { toMetaDescription } from '@/lib/format'
+import { breadcrumbLd, jsonLd, OFFER_POLICIES, pageTitle } from '@/lib/seo'
 import { SITE_URL } from '@/lib/site'
 
 export const revalidate = 120
@@ -28,11 +29,13 @@ export async function generateMetadata({
   const desc = product.seoDescription || toMetaDescription(productSummary(product))
   const shareImage = product.seoImage?.url || product.image?.url
   return {
-    title,
+    title: pageTitle(title),
     description: desc,
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
       type: 'website',
+      siteName: 'Piton Enterprise',
+      url: `/products/${product.slug}`,
       title,
       description: desc,
       images: shareImage ? [{ url: shareImage }] : undefined,
@@ -51,57 +54,50 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       )
     : []
 
-  const siteUrl = SITE_URL
+  const colorNames = (product.colors ?? []).map((c) => c.name)
+  // Default photo of each colour first, then the rest of the first colour's photos.
+  const photos = [
+    ...new Set([...(product.colors ?? []).map((c) => c.images[0]), ...product.images].flatMap((i) => (i ? [i.url] : []))),
+  ].slice(0, 10)
 
   // Product structured data (see Doc/SEO.md).
-  const jsonLd = {
+  const productLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.title,
-    image: product.image?.url ? [product.image.url] : undefined,
+    image: photos.length ? photos : undefined,
+    color: colorNames.length ? colorNames.join(', ') : product.color || undefined,
+    material: product.fabric || undefined,
     description: productSummary(product),
     sku: product.sku || undefined,
     brand: { '@type': 'Brand', name: 'Piton Enterprise' },
     category: product.categoryTitle || undefined,
     offers: {
       '@type': 'Offer',
-      url: `${siteUrl}/products/${product.slug}`,
+      url: `${SITE_URL}/products/${product.slug}`,
+      itemCondition: 'https://schema.org/NewCondition',
       priceCurrency: 'INR',
       price: product.price,
       availability:
         product.stock > 0
           ? 'https://schema.org/InStock'
           : 'https://schema.org/OutOfStock',
+      ...OFFER_POLICIES,
     },
   }
 
-  // Breadcrumb structured data: Home › Category › Product.
-  const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
-      ...(product.categorySlug
-        ? [{
-            '@type': 'ListItem',
-            position: 2,
-            name: product.categoryTitle,
-            item: `${siteUrl}/products/category/${product.categorySlug}`,
-          }]
-        : []),
-      {
-        '@type': 'ListItem',
-        position: product.categorySlug ? 3 : 2,
-        name: product.title,
-        item: `${siteUrl}/products/${product.slug}`,
-      },
-    ],
-  }
+  const breadcrumb = breadcrumbLd([
+    { name: 'Home', path: '/' },
+    ...(product.categorySlug
+      ? [{ name: product.categoryTitle || 'Shop', path: `/products/category/${product.categorySlug}` }]
+      : []),
+    { name: product.title, path: `/products/${product.slug}` },
+  ])
 
   return (
     <main className="mx-auto max-w-[1280px] px-6 py-10 md:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(productLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumb)} />
 
       {/* Breadcrumb */}
       <nav className="mb-8 flex items-center gap-2 text-[11px] uppercase tracking-[1.5px] text-muted">

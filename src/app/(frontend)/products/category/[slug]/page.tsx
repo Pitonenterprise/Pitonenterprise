@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ProductListing } from '@/components/ProductListing'
 import { getCategories, getCategoryBySlug, getProducts } from '@/lib/queries'
+import { listingMetadata, parsePage } from '@/lib/seo'
 
 export const revalidate = 120
 
@@ -16,22 +17,27 @@ export async function generateStaticParams() {
   }
 }
 
+type SP = { sort?: string; page?: string }
+
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>
+  searchParams: Promise<SP>
 }): Promise<Metadata> {
   const { slug } = await params
   const category = await getCategoryBySlug(slug)
   if (!category) return {}
-  return {
+  const { totalDocs } = await getProducts({ categorySlug: slug, limit: 1 })
+  return listingMetadata({
     title: category.seoTitle || category.title,
     description: category.seoDescription || `Shop ${category.title} at Piton Enterprise.`,
-    alternates: { canonical: `/products/category/${category.slug}` },
-  }
+    path: `/products/category/${category.slug}`,
+    page: parsePage((await searchParams).page),
+    totalDocs,
+  })
 }
-
-type SP = { sort?: string; page?: string }
 
 export default async function CategoryPage({
   params,
@@ -46,9 +52,10 @@ export default async function CategoryPage({
 
   const sp = await searchParams
   const sort = (sp.sort as 'newest' | 'price-asc' | 'price-desc') || 'newest'
-  const page = Math.max(1, parseInt(sp.page || '1', 10) || 1)
+  const page = parsePage(sp.page)
 
   const { products, totalPages, totalDocs } = await getProducts({ categorySlug: slug, sort, page })
+  if (page > 1 && page > totalPages) notFound()
 
   return (
     <ProductListing

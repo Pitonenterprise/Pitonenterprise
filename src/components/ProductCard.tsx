@@ -18,6 +18,8 @@ export function ProductCard({ product }: { product: StoreProduct }) {
               alt={product.image!.alt || product.title}
               width={768}
               height={1024}
+              // Wider than the card because the photo's sides are cropped (3:4 photo in a 9:16 card).
+              sizes="(min-width: 1280px) 390px, (min-width: 768px) 34vw, 64vw"
               className="aspect-[9/16] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
             />
           ) : (

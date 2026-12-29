@@ -7,6 +7,15 @@
   the new shape trims the bars. Homepage sections show up to 4 products in 4 columns on desktop.
 - **Softer look.** Cards have a thin border (gold on hover); page background is a lighter cream (`#fcf9f4`).
 - **Header.** Menu items now line up vertically.
+- **SEO audit fixes** (helpers in `src/lib/seo.ts`):
+  - Homepage has a visible H1, canonical, and store + website structured data. Saree-focused titles and descriptions.
+  - Brand name no longer repeats in titles. Listing pages have canonicals (page 2+ is its own), breadcrumbs, 404 past the end.
+  - Empty categories/collections are `noindex` and left out of the sitemap until they have products.
+  - Product data adds all colours, fabric, photos, shipping cost/time and the 7-day return policy. Keep it matching `/shipping`.
+  - Added favicon, app icons, share image, large share cards, product images in the sitemap, and `/llms.txt`.
+  - Card and gallery photos request the right size instead of full-screen ones.
+  - `/shipping` states the real flat rates (it promised free shipping that checkout never gave).
+  - Social links from Admin → Settings show in the footer and structured data.
 - **SEO fields now work on products and collections.** The pages ignored them. Blank fields fall back to the
   title, description and first photo; product structured data uses the real description.
 - **SEO address fix.** The live `NEXT_PUBLIC_SERVER_URL` was a placeholder, so the sitemap, robots.txt, canonical
