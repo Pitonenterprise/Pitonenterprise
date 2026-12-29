@@ -112,6 +112,10 @@ export async function Header() {
             <Link href="/about" className={linkClass}>
               About
             </Link>
+            {/* Hidden on tablets, where the menu has no room for it (it's also in the footer) */}
+            <Link href="/blog" className={`${linkClass} hidden lg:block`}>
+              Blog
+            </Link>
           </nav>
 
           {/* Logo (centered) */}

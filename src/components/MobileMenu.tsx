@@ -66,6 +66,7 @@ export function MobileMenu({ categories, collections }: { categories: Item[]; co
             <Section label="Shop" href="/products" items={categories} onNavigate={close} />
             <Section label="Collections" href="/collections" items={collections} onNavigate={close} />
             <Link href="/about" onClick={close} className={rowClass}>About</Link>
+            <Link href="/blog" onClick={close} className={rowClass}>Blog</Link>
             <Link href="/account" onClick={close} className={rowClass}>Account</Link>
             <Link href="/wishlist" onClick={close} className={rowClass}>Wishlist</Link>
           </nav>

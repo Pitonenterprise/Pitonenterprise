@@ -14,6 +14,7 @@ const STATIC_COLUMNS = [
     title: 'About',
     links: [
       { label: 'Our Story', href: '/about' },
+      { label: 'Blog', href: '/blog' },
       { label: 'Collections', href: '/collections' },
     ],
   },

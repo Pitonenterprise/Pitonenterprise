@@ -33,7 +33,7 @@
 ## Content
 - Rich, keyword-relevant product descriptions (managed in Payload).
 - Category landing pages with descriptive copy.
-- Blog/lookbook (optional, later) for long-tail keywords.
+- Blog at `/blog` for long-tail keywords (articles in `src/content/blog/`).
 
 ## Checklist (track here)
 - ⬜ Metadata API on all routes
