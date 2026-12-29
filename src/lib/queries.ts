@@ -24,6 +24,9 @@ export type StoreProduct = {
   description?: unknown
   occasions?: string[]
   careInstructions?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
+  seoImage?: StoreImage
   updatedAt?: string | null
   // Color variants shown on a single product page. Each color has its own photos
   // (default photo first). Single-color products simply have one color.
@@ -46,6 +49,8 @@ export type StoreCollection = {
   title: string
   slug: string
   description?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   image: StoreImage
   updatedAt?: string | null
 }
@@ -98,6 +103,9 @@ function mapProduct(doc: Record<string, any>): StoreProduct {
     description: doc.description ?? null,
     occasions: doc.occasions ?? [],
     careInstructions: doc.careInstructions ?? null,
+    seoTitle: doc.seo?.metaTitle?.trim() || null,
+    seoDescription: doc.seo?.metaDescription?.trim() || null,
+    seoImage: toImage(doc.seo?.ogImage),
     updatedAt: doc.updatedAt ?? null,
     colors,
   }
@@ -150,6 +158,8 @@ function mapCollection(doc: Record<string, any>): StoreCollection {
     title: doc.title,
     slug: doc.slug,
     description: doc.description ?? null,
+    seoTitle: doc.seo?.metaTitle?.trim() || null,
+    seoDescription: doc.seo?.metaDescription?.trim() || null,
     image: toImage(doc.image),
     updatedAt: doc.updatedAt ?? null,
   }

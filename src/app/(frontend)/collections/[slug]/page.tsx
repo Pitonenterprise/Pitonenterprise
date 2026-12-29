@@ -23,8 +23,8 @@ export async function generateMetadata({
   const collection = await getCollectionBySlug(slug)
   if (!collection) return {}
   return {
-    title: collection.title,
-    description: collection.description || `Shop the ${collection.title} collection at Piton Enterprise.`,
+    title: collection.seoTitle || collection.title,
+    description: collection.seoDescription || collection.description || `Shop the ${collection.title} collection at Piton Enterprise.`,
     alternates: { canonical: `/collections/${collection.slug}` },
   }
 }

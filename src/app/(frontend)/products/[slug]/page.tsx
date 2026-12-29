@@ -3,10 +3,17 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ProductBuyArea } from '@/components/ProductBuyArea'
 import { ProductCard } from '@/components/ProductCard'
-import { getProductBySlug, getProducts } from '@/lib/queries'
+import { getProductBySlug, getProducts, type StoreProduct } from '@/lib/queries'
+import { toMetaDescription } from '@/lib/format'
 import { SITE_URL } from '@/lib/site'
 
 export const revalidate = 120
+
+// The product's own description, or a basic line when it has none.
+function productSummary(product: StoreProduct): string {
+  const text = typeof product.description === 'string' ? product.description.trim() : ''
+  return text || `${product.title}${product.fabric ? ` in ${product.fabric}` : ''}, shipped worldwide by Piton Enterprise.`
+}
 
 export async function generateMetadata({
   params,
@@ -16,16 +23,19 @@ export async function generateMetadata({
   const { slug } = await params
   const product = await getProductBySlug(slug)
   if (!product) return {}
-  const desc = `${product.title}${product.fabric ? ` in ${product.fabric}` : ''}, handcrafted, shipped worldwide by Piton Enterprise.`
+  // The SEO fields from the admin win; blank ones fall back to the product's own content.
+  const title = product.seoTitle || product.title
+  const desc = product.seoDescription || toMetaDescription(productSummary(product))
+  const shareImage = product.seoImage?.url || product.image?.url
   return {
-    title: product.title,
+    title,
     description: desc,
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
       type: 'website',
-      title: product.title,
+      title,
       description: desc,
-      images: product.image?.url ? [{ url: product.image.url }] : undefined,
+      images: shareImage ? [{ url: shareImage }] : undefined,
     },
   }
 }
@@ -49,7 +59,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     '@type': 'Product',
     name: product.title,
     image: product.image?.url ? [product.image.url] : undefined,
-    description: `${product.title}${product.fabric ? ` in ${product.fabric}` : ''}`,
+    description: productSummary(product),
     sku: product.sku || undefined,
     brand: { '@type': 'Brand', name: 'Piton Enterprise' },
     category: product.categoryTitle || undefined,
@@ -90,8 +100,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <main className="mx-auto max-w-[1280px] px-6 py-10 md:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd).replace(/</g, '\\u003c') }} />
 
       {/* Breadcrumb */}
       <nav className="mb-8 flex items-center gap-2 text-[11px] uppercase tracking-[1.5px] text-muted">

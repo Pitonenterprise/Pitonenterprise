@@ -71,3 +71,12 @@ export function currencyForCountry(country?: string | null): string {
   if (EUR_COUNTRIES.has(c)) return 'EUR'
   return 'USD' // sensible default for everywhere else
 }
+
+// One-line summary for search results: collapses whitespace and cuts at a word, not mid-word.
+export function toMetaDescription(text: string, max = 155): string {
+  const flat = text.replace(/\s+/g, ' ').trim()
+  if (flat.length <= max) return flat
+  const cut = flat.slice(0, max - 1)
+  const space = cut.lastIndexOf(' ')
+  return `${(space > max / 2 ? cut.slice(0, space) : cut).replace(/[\s,;:&-]+$/, '')}…`
+}

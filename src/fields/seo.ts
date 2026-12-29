@@ -14,19 +14,19 @@ export const seoField: Field = {
       name: 'metaTitle',
       type: 'text',
       localized: true,
-      admin: { description: 'Defaults to the title. Aim for ~60 characters.' },
+      admin: { description: 'Optional. Blank = the title is used. Aim for ~60 characters.' },
     },
     {
       name: 'metaDescription',
       type: 'textarea',
       localized: true,
-      admin: { description: 'Aim for ~155 characters.' },
+      admin: { description: 'Optional. Blank = the description is used, if there is one. Aim for ~155 characters.' },
     },
     {
       name: 'ogImage',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'Social share image. Defaults to the first product image.' },
+      admin: { description: 'Optional share image. Blank = the first product image is used.' },
     },
   ],
 }
