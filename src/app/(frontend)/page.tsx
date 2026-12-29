@@ -70,11 +70,11 @@ export default async function Home() {
       <HeroBanner images={heroImages} />
 
       {/* ===== Page heading ===== */}
-      <section className="mx-auto max-w-[760px] px-6 py-10 text-center md:py-14">
-        <h1 className="font-display text-3xl text-foreground md:text-[42px] md:leading-tight">
+      <section className="mx-auto max-w-[760px] px-6 py-6 text-center md:py-14">
+        <h1 className="font-display text-[22px] leading-tight text-foreground md:text-[42px] md:leading-tight">
           Handcrafted Indian Sarees
         </h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-foreground/70">
+        <p className="mt-1.5 text-[13px] leading-normal text-foreground/70 md:mt-3 md:text-[15px] md:leading-relaxed">
           Embroidered, printed, hand work and beads work sarees, shipped worldwide.
         </p>
       </section>
