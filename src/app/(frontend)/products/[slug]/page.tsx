@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { ProductBuyArea } from '@/components/ProductBuyArea'
 import { ProductCard } from '@/components/ProductCard'
 import { getProductBySlug, getProducts } from '@/lib/queries'
+import { SITE_URL } from '@/lib/site'
 
 export const revalidate = 120
 
@@ -40,7 +41,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       )
     : []
 
-  const siteUrl = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+  const siteUrl = SITE_URL
 
   // Product structured data (see Doc/SEO.md).
   const jsonLd = {

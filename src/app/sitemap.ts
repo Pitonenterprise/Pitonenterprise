@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { getCategories, getCollections, getProducts } from '@/lib/queries'
+import { SITE_URL } from '@/lib/site'
 
-const SITE = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+const SITE = SITE_URL
 
 // Generated fresh from the database on each request, so newly added products/categories
 // appear automatically with no manual edits.

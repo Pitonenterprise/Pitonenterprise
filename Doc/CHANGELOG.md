@@ -7,6 +7,8 @@
   the new shape trims the bars. Homepage sections show up to 4 products in 4 columns on desktop.
 - **Softer look.** Cards have a thin border (gold on hover); page background is a lighter cream (`#fcf9f4`).
 - **Header.** Menu items now line up vertically.
+- **SEO address fix.** The live `NEXT_PUBLIC_SERVER_URL` was a placeholder, so the sitemap, robots.txt, canonical
+  links and structured data pointed to a fake domain. `src/lib/site.ts` now falls back to the live domain.
 - **Phone menu** (`MobileMenu`): ☰ opens Shop, categories, Collections, About, Account, Wishlist and currency.
   On phones the header keeps only menu, logo, search and cart.
 - **Homepage categories on phones** are wrapping pill buttons instead of an uneven 2-column grid.

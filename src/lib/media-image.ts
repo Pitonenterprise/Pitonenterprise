@@ -1,6 +1,7 @@
 import path from 'path'
 import { readFile } from 'fs/promises'
 import type { Payload } from 'payload'
+import { SITE_URL } from '@/lib/site'
 
 // Resolve a Media id to a base64 data URL for OpenAI vision (server-only).
 export async function resolveMediaDataUrl(
@@ -16,7 +17,7 @@ export async function resolveMediaDataUrl(
     // 1) Fetch the media URL. Absolute (e.g. Supabase CDN) is used as-is; a relative
     //    `/api/media/file/...` is resolved against the site origin (served from Supabase).
     if (media.url) {
-      const base = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+      const base = SITE_URL
       const url = media.url.startsWith('http') ? media.url : `${base}${media.url}`
       try {
         const r = await fetch(url)

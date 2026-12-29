@@ -6,6 +6,7 @@ import { Footer } from '@/components/Footer'
 import { StoreProvider } from '@/components/providers/StoreProvider'
 import { CurrencyProvider } from '@/components/providers/CurrencyProvider'
 import { GoogleAnalytics } from '@/components/GoogleAnalytics'
+import { SITE_URL } from '@/lib/site'
 
 // Design system fonts, Marcellus (display serif) + Jost (body sans).
 const marcellus = Marcellus({
@@ -23,7 +24,7 @@ const jost = Jost({
 })
 
 const storeName = process.env.NEXT_PUBLIC_STORE_NAME || 'Piton Enterprise'
-const siteUrl = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+const siteUrl = SITE_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
