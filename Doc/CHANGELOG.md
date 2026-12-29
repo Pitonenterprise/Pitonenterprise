@@ -7,8 +7,8 @@
   the new shape trims the bars. Homepage sections show up to 4 products in 4 columns on desktop.
 - **Softer look.** Cards have a thin border (gold on hover); page background is a lighter cream (`#fcf9f4`).
 - **Header.** Menu items now line up vertically.
-- **26 scheduled articles** (31 Dec 2026 to 16 Mar 2027). A future `published` date hides an article until that day in India;
-  no deploy is needed. Run with `BLOG_SHOW_SCHEDULED=1` to preview them. Never set that on Vercel.
+- **26 more blog articles.** Dates are not shown on the page; the real publish date is only in the structured data.
+  A future `published` date hides an article until that day in India (preview with `BLOG_SHOW_SCHEDULED=1`; never set it on Vercel).
 - **Blog** at `/blog`. Articles are files in `src/content/blog/`, listed in its `index.ts`; prices come from live products.
   Adding one updates the blog page, sitemap and `llms.txt`. Delivery, return and blouse details must match `/shipping`.
 - **Flipkart rating** shown on home and About; edit it in `src/content/marketplace.ts` (add the shop link there).

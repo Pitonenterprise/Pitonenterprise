@@ -4,7 +4,7 @@ export const handWorkVsMachineEmbroiderySaree: BlogPost = {
   slug: 'hand-work-vs-machine-embroidery-saree',
   title: "Hand Work vs Machine Embroidery Sarees: How to Spot the Difference",
   description: "Hand work and machine embroidery sarees look similar in photos but differ in feel, finish and price. Learn the six checks that tell them apart in minutes.",
-  published: '2027-02-24',
+  published: '2026-12-30',
   productCategory: 'hand-work-saree',
   markdown: `
 You can tell hand work from machine embroidery by looking at the back of the fabric: hand work shows slightly irregular stitches, individual knots and small variations between repeated motifs, while machine embroidery shows perfectly uniform stitches, identical motifs and often a stabiliser backing or neat thread tails in rows. Neither is automatically better. Hand work is slower, more textured and more individual; machine embroidery is more precise, more consistent and usually more affordable. Knowing how to spot each helps you pay the right price for what you are actually getting.

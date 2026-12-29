@@ -4,7 +4,7 @@ export const howToIronSteamSareeHeatSettingsByFabric: BlogPost = {
   slug: 'how-to-iron-steam-saree-heat-settings-by-fabric',
   title: "How to Iron and Steam a Saree Without Burning It: Heat Settings by Fabric",
   description: "How to iron or steam a saree without burning it. Exact heat settings for organza, georgette, chiffon, net, satin and silk blends, plus sequin safety rules.",
-  published: '2027-03-03',
+  published: '2026-12-30',
   productCategory: 'beads-work-saree',
   markdown: `
 Steam is safer than ironing for almost every saree, and when you do iron, the safe settings are low heat (110°C / 230°F, the one dot setting) for organza, chiffon, net and silk blends, and medium low (about 150°C / 300°F, two dots) for georgette and satin, always with a cotton pressing cloth between the iron and any embroidery, sequins or beads. Most saree burns happen at two moments: a hot iron left resting on synthetic fabric for a few seconds, and direct heat on sequins, which melt and warp before the fabric itself scorches.

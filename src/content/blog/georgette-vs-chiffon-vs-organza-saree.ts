@@ -4,7 +4,7 @@ export const georgetteVsChiffonVsOrganzaSaree: BlogPost = {
   slug: 'georgette-vs-chiffon-vs-organza-saree',
   title: "Georgette vs Chiffon vs Organza Sarees: Which Fabric Is Best for You?",
   description: "Georgette, chiffon and organza sarees compared on drape, weight, comfort, care and price, so you can pick the right fabric for your occasion and body.",
-  published: '2027-02-06',
+  published: '2026-12-30',
   productCategory: 'beads-work-saree',
   markdown: `
 The short answer: georgette is the easiest all rounder, chiffon is the lightest and most graceful, and organza is the most dramatic and structured. Georgette drapes close to the body, forgives small draping mistakes and works for office, daily wear and parties alike. Chiffon floats, feels featherlight in summer, but slips and needs pinning. Organza holds its shape, gives a rich, festive volume, and suits weddings and photos, but it is the most delicate of the three and needs the gentlest care.

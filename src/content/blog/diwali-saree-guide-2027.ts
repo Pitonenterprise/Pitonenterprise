@@ -4,7 +4,7 @@ export const diwaliSareeGuide2027: BlogPost = {
   slug: 'diwali-saree-guide-2027',
   title: "Diwali Saree Guide 2027: Colours, Fabrics and Looks for Lakshmi Puja and Parties",
   description: "Diwali saree guide for 2027: the best colours and fabrics for Lakshmi Puja and parties, styling ideas and ordering dates so your saree arrives on time.",
-  published: '2027-03-09',
+  published: '2026-12-30',
   productCategory: 'beads-work-saree',
   markdown: `
 For Diwali 2027, which falls on 29 October 2027, the best saree choices are rich jewel tones and festive reds in fabrics with a little shine: silk blends, Fendy satin, organza and soft net with gold, sequin or beads work. Wear a traditional, comfortable drape in a classic colour for the evening Lakshmi Puja, and save the shimmer heavy saree for the card parties and dinners that follow. One well chosen saree in a deep festive colour can honestly cover both with a change of jewellery.

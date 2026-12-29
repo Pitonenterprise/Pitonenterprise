@@ -4,7 +4,7 @@ export const whatToWearUnderASaree: BlogPost = {
   slug: 'what-to-wear-under-a-saree',
   title: "What to Wear Under a Saree: Petticoats, Shapewear and Shoes, Explained",
   description: "Learn what to wear under a saree: petticoat fabrics, shapewear options, the right shoes and comfort tips for a smooth drape that stays neat all day long.",
-  published: '2027-02-04',
+  published: '2026-12-30',
   productCategory: 'beads-work-saree',
   markdown: `
 Under a saree you wear a petticoat, which is a long skirt with a drawstring or elastic waist that the saree pleats tuck into, plus a fitted blouse on top. The petticoat is not optional in a traditional drape, because it holds the pleats, gives the saree its shape and keeps the fabric from clinging to your legs as you walk. You can swap the classic cotton petticoat for a lycra shapewear skirt for a smoother line, but some firm base at the waist is always needed.

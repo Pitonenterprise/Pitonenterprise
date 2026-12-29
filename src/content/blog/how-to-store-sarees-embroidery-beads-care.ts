@@ -4,7 +4,7 @@ export const howToStoreSareesEmbroideryBeadsCare: BlogPost = {
   slug: 'how-to-store-sarees-embroidery-beads-care',
   title: "How to Store Sarees So Embroidery and Beads Don't Snag, Tarnish or Fade",
   description: "How to store sarees properly so embroidery and beads do not snag, tarnish or fade. Folding, wrapping, hanging and rotation rules for every saree fabric.",
-  published: '2027-01-12',
+  published: '2026-12-30',
   productCategory: 'beads-work-saree',
   markdown: `
 Store a saree folded in a breathable cotton or muslin bag, with its heaviest embroidery folded inward and a sheet of plain tissue between the worked layers, and refold it along different lines every two to three months. That one routine prevents the three storage killers: snagging, where beads catch neighbouring fabric; tarnish, where sequins and zari darken from trapped moisture and air pollution; and fade lines, where a permanent crease and sunlight bleach the same fold for months.

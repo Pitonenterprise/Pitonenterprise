@@ -4,7 +4,7 @@ export const howToStopSareeFromSlipping: BlogPost = {
   slug: 'how-to-stop-saree-from-slipping',
   title: "How to Stop a Saree From Slipping: Pins, Pleats and Fixes for Slippery Fabrics",
   description: "A saree that keeps slipping is usually a tucking, pleating or fabric problem. Here are the pin placements, pleat fixes and underskirt tricks that work.",
-  published: '2027-01-20',
+  published: '2026-12-30',
   productCategory: 'saree-with-stich-blouse',
   markdown: `
 A saree slips for three main reasons: the tuck at the waist is too loose, the pleats are uneven or too wide, or the fabric itself is slippery, like chiffon, satin or soft net. The fixes are equally simple: tuck firmly into a well tied underskirt, keep pleats narrow and even, and use two or three safety pins in the right places, one at the waist pleats, one where the pallu meets the shoulder, and one optional pin at the side hip. With these basics in place, even the silkiest saree stays put for a full day of wear.
@@ -40,7 +40,7 @@ Use medium safety pins, not tiny ones, which bend, and not large kilt pins, whic
 
 ## Wearing a Stitched Blouse Saree? It Helps More Than You Think
 
-A well fitted blouse gives the pallu something structured to rest on, and a saree that comes with a stitched blouse removes the guesswork of matching and fit. The shoulder pin goes through the blouse fabric at the shoulder seam, the strongest point, which will not tear. If your blouse has a deep back or thin straps, pin the pallu at the front of the shoulder instead. You can look in our [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category. Some designs in it come with an unstitched piece, so check the product page and ask us for the blouse measurements first.
+A well fitted blouse gives the pallu something structured to rest on, and a saree that comes with a stitched blouse removes the guesswork of matching and fit. The shoulder pin goes through the blouse fabric at the shoulder seam, the strongest point, which will not tear. If your blouse has a deep back or thin straps, pin the pallu at the front of the shoulder instead. You can look in our [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category. The blouse type differs by design, so look for it on the product page and ask us about sizing.
 
 ## All Day Fixes for Weddings and Long Events
 

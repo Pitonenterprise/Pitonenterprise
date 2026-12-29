@@ -4,7 +4,7 @@ export const stitchedBlouseVsBlousePieceHowToMeasure: BlogPost = {
   slug: 'stitched-blouse-vs-blouse-piece-how-to-measure',
   title: "Stitched Blouse vs Blouse Piece: Which Should You Buy (and How to Measure)?",
   description: "Buy the stitched blouse to wear your saree at once, or the blouse piece for a custom design and fit. Full comparison plus a step by step measuring guide.",
-  published: '2027-02-12',
+  published: '2026-12-30',
   productCategory: 'saree-with-stich-blouse',
   markdown: `
 Buy a saree with a stitched blouse if you want to wear it straight away, live far from a good tailor, or are buying from abroad: the blouse arrives finished, matched to the saree and ready to wear. Buy a saree with an unstitched blouse piece if you want a fully custom fit and a neckline or back design of your own choosing, and you have a tailor you trust. Neither is better in general; they solve different problems, and choosing wrong is the most common reason a new saree sits unworn in a cupboard.
@@ -51,7 +51,7 @@ Two measuring rules prevent most disappointments. First, never measure a blouse 
 
 ## The Stitched Blouse, Done Properly
 
-A good stitched blouse is not a compromise; it is a designed pairing. The makers choose the neckline, back and sleeve to suit the saree's fabric and work, and the embroidery or border placement is planned against the drape. You can see the pairings in our [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category. Some designs in it come with an unstitched piece, so check the product page and ask us for the blouse measurements first. If your saree comes with an unstitched piece and you have no tailor, [contact us](/contact) with the product name and your measurements before you order and we can tell you about stitching.
+A good stitched blouse is not a compromise; it is a designed pairing. The makers choose the neckline, back and sleeve to suit the saree's fabric and work, and the embroidery or border placement is planned against the drape. You can see the pairings in our [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category. Blouses there can be stitched or unstitched, so check which one you are getting and what size it is. If your saree comes with an unstitched piece and you have no tailor, [contact us](/contact) with the product name and your measurements before you order and we can tell you about stitching.
 
 ## FAQ
 

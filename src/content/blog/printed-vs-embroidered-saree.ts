@@ -4,7 +4,7 @@ export const printedVsEmbroideredSaree: BlogPost = {
   slug: 'printed-vs-embroidered-saree',
   title: "Printed vs Embroidered Sarees: Which Looks Richer, Lasts Longer and Costs Less?",
   description: "Printed or embroidered saree? An honest comparison of richness, durability, care, price and best occasions, so you spend on the right kind of work.",
-  published: '2027-02-15',
+  published: '2026-12-30',
   productCategory: 'hand-work-saree',
   markdown: `
 Embroidered sarees look richer, printed sarees cost less and are easier to maintain, and for pure durability a good print on georgette usually outlasts heavy threadwork. That is the honest summary. An embroidered saree gets its richness from real thread, beads or sequins stitched onto the fabric, which catches light and adds texture a print cannot copy. A printed saree gets its design from dye applied to the surface, which makes it lighter, cheaper, simpler to wash and perfect for frequent wear. The right choice depends on the occasion, how often you will wear it, and how much care you are willing to give it.

@@ -4,7 +4,7 @@ export const removingStainsFromASaree: BlogPost = {
   slug: 'removing-stains-from-a-saree',
   title: "Removing Stains From a Saree: Turmeric, Oil, Tea and Makeup, Fabric by Fabric",
   description: "Remove turmeric, oil, tea and makeup stains from georgette, silk, organza and net sarees at home. Fabric by fabric steps, plus what to never try.",
-  published: '2027-02-22',
+  published: '2026-12-30',
   productCategory: 'hand-work-saree',
   markdown: `
 Most saree stains, including turmeric, oil, tea and makeup, can be removed at home if you act fast and match the treatment to the fabric. The golden rule: blot, never rub, use cold water only, and test any cleaning solution on a hidden corner first. Delicate fabrics like organza, soft net and silk blends need gentler handling than sturdy georgette or linen, and embroidered areas should never be scrubbed.

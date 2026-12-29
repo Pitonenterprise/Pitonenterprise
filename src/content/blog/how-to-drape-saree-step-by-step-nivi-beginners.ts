@@ -4,7 +4,7 @@ export const howToDrapeSareeStepByStepNiviBeginners: BlogPost = {
   slug: 'how-to-drape-saree-step-by-step-nivi-beginners',
   title: "How to Drape a Saree Step by Step: The Nivi Drape for Absolute Beginners",
   description: "To drape a saree in the Nivi style: tuck, wrap once, make five to seven pleats, then throw the pallu over your left shoulder. Every step, explained slowly.",
-  published: '2026-12-31',
+  published: '2026-12-30',
   productCategory: 'beads-work-saree',
   markdown: `
 To drape a saree in the Nivi style, the standard drape worn across most of India, you do five things in order: tie the petticoat firmly, tuck the saree and wrap it once around your waist, make five to seven pleats and tuck them in front, wrap the remaining length around your back, and throw the decorated end, the pallu, over your left shoulder. The whole process takes about five minutes once you know the order, and every beginner mistake comes from skipping one of these steps, not from lack of skill.
@@ -40,7 +40,7 @@ A saree is typically around 5.5 to 6.5 metres long including the blouse piece, w
 2. **Pleats facing the wrong way.** Nivi pleats face left, toward your left foot. Pleats facing right look and feel wrong and fight the wrap.
 3. **Setting the length after putting on shoes.** Drape in the footwear you will wear, as explained above.
 4. **Skipping the pleat pin.** Beginners think pins are cheating. They are not; experienced wearers pin every time, invisibly, from inside.
-5. **Choosing a slippery first fabric.** Satin and pure silk slide while you learn. Start with a fabric that grips itself, like georgette, chiffon or a soft net with work, and the learning curve halves.
+5. **Choosing a slippery first fabric.** Satin and pure silk slide while you learn. Start with a fabric that grips itself, like georgette, and the learning curve halves.
 
 Fabric choice matters more than talent for a first drape. The sarees in the [Printed Saree collection](/products/category/printed-saree) include georgette styles that hold pleats kindly, and the [Beads Work Saree collection](/products/category/beads-work-saree) has soft net sarees whose surface work adds grip against the blouse.
 
@@ -48,7 +48,7 @@ Fabric choice matters more than talent for a first drape. The sarees in the [Pri
 
 A drape fails at three moments: sitting down, climbing stairs and bending. Sit by smoothing the pleats down with one hand as you lower yourself, so they fold instead of pulling. On stairs, lift the front hem slightly with your right hand, the way you would a long skirt. When bending, hold the pallu against your chest with one hand if it is unpinned, or pin it and bend freely.
 
-If the whole idea of blouse stitching is what has stopped you from wearing a saree, remove that step entirely. A saree that arrives with its blouse already stitched means you only learn the drape, not the tailoring. You can look in the [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category. Some designs in it come with an unstitched piece, so check the product page and ask us for the blouse measurements first.
+If the whole idea of blouse stitching is what has stopped you from wearing a saree, remove that step entirely. A saree that arrives with its blouse already stitched means you only learn the drape, not the tailoring. You can look in the [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category. Check each product page, because some of them include unstitched blouse fabric, and message us for the blouse size.
 
 ## A Realistic Practice Plan
 
@@ -71,7 +71,7 @@ Q: Why does my saree keep slipping down?
 A: Almost always the petticoat. Use a drawstring petticoat tied firmly at navel height, tuck the saree deeply and evenly, and pin the pleats from inside. Elastic petticoats cannot hold a full day of tucks.
 
 Q: What is the easiest saree fabric for a beginner?
-A: Georgette and chiffon are the most forgiving because they are light and grip themselves into pleats. Avoid satin and pure silk for your first attempts since they slide as you work.
+A: Georgette, because it is light and its slightly grainy surface holds pleats in place. Chiffon is just as light but slips more. Avoid satin and pure silk for your first attempts since they slide as you work.
 
 Q: Can I wear a saree without stitching a blouse?
 A: Yes. Choose a saree that comes with a stitched blouse, so the blouse is ready to wear and matched to the saree. Then the only skill you need is the drape itself.

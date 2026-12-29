@@ -4,7 +4,7 @@ export const bestPartyWearSareesReceptionsSangeetsCocktail: BlogPost = {
   slug: 'best-party-wear-sarees-receptions-sangeets-cocktail',
   title: "Best Party Wear Sarees: What to Pick for Receptions, Sangeets and Cocktail Nights",
   description: "The best party saree is beads or sequin work on soft net, or glossy Fendy satin. Compare fabrics, shine and comfort for receptions and sangeets here.",
-  published: '2027-02-10',
+  published: '2026-12-30',
   productCategory: 'beads-work-saree',
   markdown: `
 The best party saree is one that catches light without weighing you down: beads work or sequin work on soft net for receptions and cocktail nights, and glossy Fendy satin when you want shine from the fabric itself rather than from embellishment. For a sangeet, where you will dance, choose lighter work on georgette so the pleats survive the evening.

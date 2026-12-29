@@ -4,7 +4,7 @@ export const navratriSareeColours9Days: BlogPost = {
   slug: 'navratri-saree-colours-9-days',
   title: "Navratri Sarees by Day: All 9 Colours, Their Meanings and a Saree for Each",
   description: "Navratri 2027 colour guide: all 9 day colours with dates and meanings, plus a saree idea for each day from 30 September to the festival close on 9 October.",
-  published: '2027-03-12',
+  published: '2026-12-30',
   productCategory: 'hand-work-saree',
   markdown: `
 In Navratri 2027, which runs from 30 September to 9 October 2027, each of the nine nights is linked to a colour dedicated to a form of Goddess Durga, and devotees wear that colour on that day. The widely followed order for 2027 is yellow, green, grey, orange, white, red, royal blue, pink and purple. You do not need nine new sarees: one saree in each of two or three key colours, restyled with different blouses and dupatta drapes, covers the festival gracefully, and the full list below helps you plan which colours to prioritise.

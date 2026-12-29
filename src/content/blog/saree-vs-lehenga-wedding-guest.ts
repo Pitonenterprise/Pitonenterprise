@@ -4,7 +4,7 @@ export const sareeVsLehengaWeddingGuest: BlogPost = {
   slug: 'saree-vs-lehenga-wedding-guest',
   title: "Saree vs Lehenga for a Wedding Guest: Cost, Comfort and Re-Wear Value Compared",
   description: "Saree or lehenga as a wedding guest? Compare real cost, all day comfort, draping effort and re-wear value, with guidance for every type of ceremony.",
-  published: '2027-01-17',
+  published: '2026-12-30',
   productCategory: 'beads-work-saree',
   markdown: `
 For most wedding guests, a saree is the better value: it costs less, packs smaller, and can be re-worn to almost any festive occasion for years, while a lehenga makes a bigger entrance and needs no draping skill but costs more and gets re-worn less. Choose the lehenga if you want maximum twirl and zero draping stress at one big event; choose the saree if you want elegance you will actually use again.
@@ -47,7 +47,7 @@ A lehenga is memorable, which is precisely its problem. Guests remember a distin
 
 ## Making the Saree Choice Easy
 
-If the only thing holding you back is draping, remove the obstacles one by one. Pick a fabric with grip, like georgette, instead of slippery chiffon for your first few wears. Choose a saree with a stitched blouse if you have no tailor nearby. You can look in our [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category. Some designs in it come with an unstitched piece, so check the product page and ask us for the blouse measurements first. Use the three pin method: waist, shoulder, and side. And for a wedding, lean on beads or embroidery for richness; our [Beads Work Saree](/products/category/beads-work-saree) range is a good place to look.
+If the only thing holding you back is draping, remove the obstacles one by one. Pick a fabric with grip, like georgette, instead of slippery chiffon for your first few wears. Choose a saree with a stitched blouse if you have no tailor nearby. You can look in our [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category. Before ordering, check whether your chosen design has a stitched blouse and ask us for its measurements. Use the three pin method: waist, shoulder, and side. And for a wedding, lean on beads or embroidery for richness; our [Beads Work Saree](/products/category/beads-work-saree) range is a good place to look.
 
 Both garments are beautiful, and neither choice is wrong. But if you are buying one outfit to carry you through a season of celebrations, the saree's cost, adaptability and re-wear value make it the smarter buy. For a lighter, modern look, start with the [Printed Saree](/products/category/printed-saree) collection.
 

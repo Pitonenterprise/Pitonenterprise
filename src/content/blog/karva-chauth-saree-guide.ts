@@ -4,7 +4,7 @@ export const karvaChauthSareeGuide: BlogPost = {
   slug: 'karva-chauth-saree-guide',
   title: "Karva Chauth Saree Guide: Red and Maroon Looks, and What the Tradition Calls For",
   description: "Karva Chauth saree guide: why red and maroon are worn, what the tradition calls for, fabric and styling ideas, and key dates for Karva Chauth 2027.",
-  published: '2027-03-16',
+  published: '2026-12-30',
   productCategory: 'hand-work-saree',
   markdown: `
 For Karva Chauth, married women traditionally wear red or maroon sarees, the colours of love, prosperity and marital bliss, often the richest outfit of their year, paired with full bridal style jewellery and mehndi. Karva Chauth 2027 falls on 18 October 2027, when women fast from sunrise to moonrise for the wellbeing of their husbands, and the evening moon sighting and puja are dressed for like a celebration. A deep red embroidered saree is the classic choice, with maroon, rani pink and wine as the beloved near shades.

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { FaqSection } from '@/components/FaqSection'
 import { ProductCard } from '@/components/ProductCard'
 import { getPost, getPosts } from '@/content/blog'
-import { convertFromInr, formatDay, formatMoney } from '@/lib/format'
+import { convertFromInr, formatMoney } from '@/lib/format'
 import { Markdown, splitFaq } from '@/lib/markdown'
 import { getProducts } from '@/lib/queries'
 import { breadcrumbLd, jsonLd, pageTitle } from '@/lib/seo'
@@ -54,7 +54,10 @@ export default async function BlogPostPage({ params }: Props) {
   const featured = post.productSlugs
     ? post.productSlugs.flatMap((slug) => products.find((p) => p.slug === slug) ?? [])
     : products.filter((p) => p.categorySlug === post.productCategory).slice(0, 4)
-  const more = getPosts().filter((p) => p.slug !== post.slug).slice(0, 3)
+  // The next three in the list, wrapping round, so every article gets linked from others.
+  const posts = getPosts()
+  const at = posts.findIndex((p) => p.slug === post.slug)
+  const more = [...posts.slice(at + 1), ...posts.slice(0, at)].slice(0, 3)
   const parsed =
     'markdown' in post
       ? splitFaq(post.markdown.replaceAll('{{priceRange}}', facts.priceRange).replaceAll('{{shippingAbroad}}', facts.shippingAbroad))
@@ -94,7 +97,7 @@ export default async function BlogPostPage({ params }: Props) {
           </Link>
           <h1 className="mt-3 font-display text-[28px] leading-tight text-foreground md:text-[42px]">{post.title}</h1>
           <p className="mt-3 text-sm text-muted">
-            By Piton Enterprise · <time dateTime={post.published}>{formatDay(post.published)}</time>
+            By Piton Enterprise
           </p>
         </header>
         <div className="space-y-5 text-foreground/75 [&_a]:text-wine [&_a]:underline [&_a]:underline-offset-4 [&_h2]:pt-5 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:leading-snug [&_h2]:text-foreground [&_li]:leading-[1.8] [&_ol]:list-decimal [&_ol]:space-y-3 [&_ol]:pl-5 [&_p]:leading-[1.85] [&_strong]:font-medium [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5">

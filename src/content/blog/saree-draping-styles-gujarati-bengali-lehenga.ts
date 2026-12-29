@@ -4,7 +4,7 @@ export const sareeDrapingStylesGujaratiBengaliLehenga: BlogPost = {
   slug: 'saree-draping-styles-gujarati-bengali-lehenga',
   title: "Saree Draping Styles Beyond Nivi: Gujarati, Bengali and Lehenga-Style Drapes",
   description: "Beyond Nivi there are Gujarati, Bengali, Maharashtrian and lehenga style drapes, each changing where the pallu falls. How each works and when to wear it.",
-  published: '2027-03-05',
+  published: '2026-12-30',
   productCategory: 'hand-work-saree',
   markdown: `
 Beyond the everyday Nivi drape, the best-known saree draping styles are the Gujarati seedha pallu, where the pallu comes over the right shoulder and spreads across the front; the Bengali drape, with wide pleats and the pallu thrown over the left shoulder and often brought back over the right; the Maharashtrian nauvari, worn like a dhoti with trousers-like legs; and the modern lehenga style, where the saree is pleated all around the waist like a skirt and only the pallu is draped like a dupatta. Each style changes which part of the saree is on display, so choosing a style is really choosing what you want people to see: the pallu, the border, or the skirt.

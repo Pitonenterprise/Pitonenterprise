@@ -32,7 +32,7 @@ export const firstSareeGuide: BlogPost = {
     <>
       <p>
         Buying a saree online for the first time comes down to five decisions: fabric, length, blouse option,
-        occasion and delivery time. Pick a fabric that drapes easily (georgette and chiffon are the most forgiving),
+        occasion and delivery time. Pick a fabric that drapes easily (georgette is the most forgiving),
         check the length and whether a blouse piece is included, choose a stitched blouse if you cannot get tailoring
         done locally, and order about 4 weeks before your event if you live outside India. At Piton Enterprise, sarees
         currently run {priceRange} plus delivery, ship worldwide, and can be returned within 7 days of delivery if
@@ -64,7 +64,7 @@ export const firstSareeGuide: BlogPost = {
         </table>
       </div>
       <p>
-        If you have never worn a saree, a georgette or chiffon piece is the easiest place to start. A{' '}
+        If you have never worn a saree, a georgette piece is the easiest place to start. A{' '}
         <Link href="/products/category/printed-saree">printed saree</Link> is especially forgiving, because the design
         hides small pleat mistakes.
       </p>
@@ -147,7 +147,7 @@ export const firstSareeGuide: BlogPost = {
 
       <h2>A simple first order plan</h2>
       <p>
-        Pick one georgette or chiffon saree in a colour you already wear in dresses. Choose a stitched blouse if your
+        Pick one georgette saree in a colour you already wear in dresses. Choose a stitched blouse if your
         event is within a month, and order about 4 weeks early if you live outside India. When it arrives, check the
         colour and fabric first and keep the tags on until you are sure, because only unused sarees can be returned.
         Once you have decided to keep it, practise the pleats at home a few times before the event.

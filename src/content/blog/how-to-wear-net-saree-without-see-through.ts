@@ -4,7 +4,7 @@ export const howToWearNetSareeWithoutSeeThrough: BlogPost = {
   slug: 'how-to-wear-net-saree-without-see-through',
   title: "Soft Net Sarees: How to Wear a Sheer Saree Without It Looking See-Through",
   description: "A soft net saree is not see-through with an opaque blouse, a matching petticoat and smart pleats. Here is exactly how to drape one with full confidence.",
-  published: '2027-01-28',
+  published: '2026-12-30',
   productCategory: 'beads-work-saree',
   markdown: `
 A soft net saree is not see-through when you wear it the right way: choose an opaque, well-lined blouse, wear a petticoat in the exact shade of the saree, and let the embroidered or sequinned sections sit where you want the most coverage. The net itself is sheer, but the drape is built in layers, and those layers are what make the finished look modest, structured and elegant rather than transparent.
@@ -57,7 +57,7 @@ Colour plays a bigger role than most people expect. Deep shades like wine, navy,
 
 Jewellery and hair also change how sheer a saree feels. A statement necklace fills the neckline area, and hair worn open over one shoulder adds a layer where the pallu is thinnest.
 
-If draping feels like the hard part, a ready option is a saree that comes with the blouse already stitched, which removes the guesswork of matching blouse fabric and lining. You can look in the [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category. Some designs in it come with an unstitched piece, so check the product page and ask us for the blouse measurements first. For more hand-finished styles, the [Hand Work Saree collection](/products/category/hand-work-saree) is worth a look as well.
+If draping feels like the hard part, a ready option is a saree that comes with the blouse already stitched, which removes the guesswork of matching blouse fabric and lining. You can look in the [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category. Please confirm with us whether the blouse is stitched, and its measurements, before you buy. For more hand-finished styles, the [Hand Work Saree collection](/products/category/hand-work-saree) is worth a look as well.
 
 ## FAQ
 

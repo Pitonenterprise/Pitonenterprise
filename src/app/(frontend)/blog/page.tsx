@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getPosts } from '@/content/blog'
-import { formatDay } from '@/lib/format'
 import { breadcrumbLd, jsonLd } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -28,8 +27,7 @@ export default function BlogPage() {
       <ul className="divide-y divide-line">
         {getPosts().map((p) => (
           <li key={p.slug} className="py-8">
-            <time dateTime={p.published} className="text-sm text-muted">{formatDay(p.published)}</time>
-            <h2 className="mt-2 font-display text-2xl leading-snug text-foreground">
+            <h2 className="font-display text-2xl leading-snug text-foreground">
               <Link href={`/blog/${p.slug}`} className="transition hover:text-wine">{p.title}</Link>
             </h2>
             <p className="mt-3 leading-relaxed text-foreground/75">{p.description}</p>

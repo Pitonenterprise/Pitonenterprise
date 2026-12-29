@@ -80,8 +80,3 @@ export function toMetaDescription(text: string, max = 155): string {
   const space = cut.lastIndexOf(' ')
   return `${(space > max / 2 ? cut.slice(0, space) : cut).replace(/[\s,;:&-]+$/, '')}…`
 }
-
-// "2026-12-29" -> "29 December 2026"
-export function formatDay(day: string): string {
-  return new Date(day).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-}

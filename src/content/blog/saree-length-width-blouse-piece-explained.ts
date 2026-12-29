@@ -4,7 +4,7 @@ export const sareeLengthWidthBlousePieceExplained: BlogPost = {
   slug: 'saree-length-width-blouse-piece-explained',
   title: "Saree Length, Width and Blouse Piece Explained: What 5.5 Metres Actually Means",
   description: "A saree is 5.5 metres long and 44 to 47 inches wide, plus a 0.8 metre blouse piece. What that means for your height, draping style and tailoring, explained.",
-  published: '2027-01-23',
+  published: '2026-12-30',
   productCategory: 'hand-work-saree',
   markdown: `
 A standard saree is 5.5 metres long, which is about 6 yards or 18 feet, and between 44 and 47 inches wide. Most sarees also carry a blouse piece of about 0.8 metres at one end, giving a total cloth length of roughly 6.3 metres. The 5.5 metres divides into about 1 metre of pleats, 1 to 1.2 metres wrapped around the waist, and the rest forming the drape across the torso and the pallu over the shoulder. If you are under 5 feet 3 inches or over 5 feet 7 inches, the width matters more than the length, and this guide explains exactly how to judge both before you buy.
@@ -31,7 +31,7 @@ Width, sometimes called the height of the saree, runs from 44 to 47 inches (abou
 
 The blouse piece is a separate section of cloth, usually 0.8 metres long and the same width as the saree, attached at the end opposite the pallu or supplied separately. Your tailor cuts it off and stitches a blouse to your measurements, typically using the full piece for sizes up to a 40 inch bust with elbow length sleeves; larger sizes or long sleeves may need the tailor to add plain matching fabric. Stitching usually takes 3 to 7 days locally.
 
-If you do not have a tailor, or your event is close, look for a ready made blouse in the [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category. Some designs in it come with an unstitched piece, so check the product page and ask us for the blouse measurements first.
+If you do not have a tailor, or your event is close, look for a ready made blouse in the [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category. Some include blouse fabric rather than a finished blouse, so ask us if the product page is not clear.
 
 ## Does Fabric Change the Measurements?
 

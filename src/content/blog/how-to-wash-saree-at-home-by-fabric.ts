@@ -4,7 +4,7 @@ export const howToWashSareeAtHomeByFabric: BlogPost = {
   slug: 'how-to-wash-saree-at-home-by-fabric',
   title: "How to Wash a Saree at Home: Rules by Fabric (Georgette, Chiffon, Net, Satin, Silk Blend)",
   description: "How to wash a saree at home without ruining it. Fabric by fabric rules for georgette, chiffon, net, satin and silk blends, plus beads and embroidery care.",
-  published: '2027-02-01',
+  published: '2026-12-30',
   productCategory: 'beads-work-saree',
   markdown: `
 Most sarees can be washed at home safely if you follow one rule per fabric: georgette and chiffon take a gentle hand wash in cool water, net and beads work sarees need a soak and lift method with no wringing, satin wants minimal water time, and silk blends are safest with a mild shampoo wash or dry cleaning for heavy embroidery. Machine washing is safe only for sturdy printed georgette in a mesh bag on a delicate cycle, and never for net, beads, sequins or silk blends.

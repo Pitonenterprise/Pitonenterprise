@@ -4,7 +4,7 @@ export const whatIsFendySatinSareeFabric: BlogPost = {
   slug: 'what-is-fendy-satin-saree-fabric',
   title: "What Is Fendy Satin? A Plain-English Guide to This Party-Wear Saree Fabric",
   description: "Fendy satin is a smooth, glossy, medium weight fabric used in party sarees for its liquid shine and clean fall. Drape, care and best uses explained.",
-  published: '2027-01-14',
+  published: '2026-12-30',
   productCategory: 'saree-with-stich-blouse',
   markdown: `
 Fendy satin is a smooth, glossy saree fabric with a liquid like shine and a clean, flowing fall, widely used in Indian party wear sarees. It is a satin weave fabric, usually made from fine synthetic filament yarns, with a bright face and a dull back, a medium weight of roughly 400 to 550 grams per saree, and enough body to drape in long, unbroken lines.
@@ -27,7 +27,7 @@ A Fendy satin saree falls close and long, which makes it flattering for evening 
 
 ## When Fendy Satin Is the Right Choice
 
-Choose Fendy satin for receptions, cocktail nights, engagement evenings and office parties where you want a formal look with minimal jewellery effort, because the fabric supplies the shine. It pairs exceptionally well with a stitched blouse, since a ready fitted blouse solves satin's one weakness, slippage at the shoulder. You can find that combination in the [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category. Some designs in it come with an unstitched piece, so check the product page and ask us for the blouse measurements first. Fendy satin also carries embroidery and beads borders well, because the smooth ground makes the work stand out cleanly; see the worked styles in the [Beads Work Saree](/products/category/beads-work-saree) range.
+Choose Fendy satin for receptions, cocktail nights, engagement evenings and office parties where you want a formal look with minimal jewellery effort, because the fabric supplies the shine. It pairs exceptionally well with a stitched blouse, since a ready fitted blouse solves satin's one weakness, slippage at the shoulder. You can find that combination in the [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category. Ask us for the blouse size first, and check the listing, since a few designs come unstitched. Fendy satin also carries embroidery and beads borders well, because the smooth ground makes the work stand out cleanly; see the worked styles in the [Beads Work Saree](/products/category/beads-work-saree) range.
 
 ## Colours That Suit Fendy Satin
 

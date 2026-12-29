@@ -4,7 +4,7 @@ export const buyingSareesOnlineFromUsa: BlogPost = {
   slug: 'buying-sarees-online-from-usa',
   title: "Buying Sarees Online From the USA: Delivery Times, Customs and Returns, Explained",
   description: "Ordering a saree from India to the USA? Real delivery times, how customs and duties work, and how returns work, explained in plain language.",
-  published: '2027-01-03',
+  published: '2026-12-30',
   productCategory: 'beads-work-saree',
   markdown: `
 Buying a saree online from India to the USA is simple once you know the timeline. Our orders usually take 1 to 3 business days to process and then 8 to 15 business days to reach the USA, so plan on about 2 to 4 weeks from order to doorstep. Order at least 4 weeks before a wedding or festival, keep some money aside for possible import duty, and read the return conditions before you buy.

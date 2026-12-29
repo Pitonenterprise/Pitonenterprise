@@ -4,7 +4,7 @@ export const georgetteSareesExplainedDrapeWeightCare: BlogPost = {
   slug: 'georgette-sarees-explained-drape-weight-care',
   title: "Georgette Sarees Explained: Drape, Weight, Care and When to Wear One",
   description: "A georgette saree is a light, slightly grainy fabric that drapes close, holds pleats and suits beginners. Weight, care and best occasions explained here.",
-  published: '2027-01-08',
+  published: '2026-12-30',
   productCategory: 'beads-work-saree',
   markdown: `
 A georgette saree is a lightweight saree made from a finely twisted yarn fabric with a slightly grainy texture and a matte finish. It drapes close to the body, holds pleats better than almost any other saree fabric, and weighs roughly 300 to 500 grams depending on embroidery, which is why it is the most recommended saree for beginners and the most practical fabric for weddings, office wear and travel. Georgette is a good saree fabric for almost every occasion except where you want a stiff, structured silhouette; for that, choose organza instead.

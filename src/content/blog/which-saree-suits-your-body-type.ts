@@ -4,7 +4,7 @@ export const whichSareeSuitsYourBodyType: BlogPost = {
   slug: 'which-saree-suits-your-body-type',
   title: "Which Saree Suits Your Body Type? Petite, Plus-Size, Tall and Pear-Shaped Guides",
   description: "The saree that suits your body type depends on fabric weight, border width and motif size. Petite, plus size, tall and pear shapes each have a formula.",
-  published: '2027-02-18',
+  published: '2026-12-30',
   productCategory: 'hand-work-saree',
   markdown: `
 The saree that suits your body type is decided by three things, not by your size: the weight of the fabric, the width of the border and the size of the motifs. Petite women look best in light fabrics with narrow borders and small prints; plus-size women in flowing fabrics that fall rather than puff, with medium borders; tall women in wide borders and large motifs that match their scale; and pear-shaped women in light skirts with a richly worked pallu that draws the eye upward. Get those three choices right and almost any saree will flatter you.

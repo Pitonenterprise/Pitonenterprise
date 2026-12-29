@@ -4,7 +4,7 @@ export const bestSareesForMomMotherInLawGifting: BlogPost = {
   slug: 'best-sarees-for-mom-mother-in-law-gifting',
   title: "Best Sarees for Moms and Mother-in-Law Gifting: Elegant, Easy-to-Drape Picks",
   description: "The best saree for mom is soft georgette or a silk blend with a graceful border, in maroon, deep pink or bottle green. Easy drape gift picks inside.",
-  published: '2027-02-27',
+  published: '2026-12-30',
   productCategory: 'hand-work-saree',
   markdown: `
 The best saree to gift your mom or mother-in-law is a soft, medium weight saree in georgette or a silk blend, with an elegant border, in a rich colour like maroon, deep pink, bottle green or royal blue. Avoid stiff organza and heavy all over beads work, which are harder to drape and tiring to wear for long functions.
@@ -35,7 +35,7 @@ A hand work saree is the strongest gift at this budget because the hand finishin
 
 ## Blouse: Stitched or Unstitched for a Gift?
 
-If your mom lives near her tailor, the standard unstitched blouse piece (about 0.8 metres, included with the saree) gives her the perfect fit she prefers. If she lives abroad and has no tailor nearby, a ready made option from the [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category can be kinder, but only if you know her blouse size. Some designs in it come with an unstitched piece, so check the product page and ask us for the blouse measurements first. When in doubt, choose the unstitched piece, because it can be made to her size.
+If your mom lives near her tailor, the standard unstitched blouse piece (about 0.8 metres, included with the saree) gives her the perfect fit she prefers. If she lives abroad and has no tailor nearby, a ready made option from the [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category can be kinder, but only if you know her blouse size. Not every blouse there is ready stitched, so read the product page and ask us for the measurements before you order. When in doubt, choose the unstitched piece, because it can be made to her size.
 
 ## Delivery Planning for Birthdays and Festivals
 

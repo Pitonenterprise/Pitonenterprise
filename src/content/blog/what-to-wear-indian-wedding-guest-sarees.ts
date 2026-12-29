@@ -4,7 +4,7 @@ export const whatToWearIndianWeddingGuestSarees: BlogPost = {
   slug: 'what-to-wear-indian-wedding-guest-sarees',
   title: "What to Wear to an Indian Wedding as a Guest: Sarees by Function (Haldi to Reception)",
   description: "What to wear to an Indian wedding as a female guest: saree colours and fabrics for Haldi, Mehndi, Sangeet, the ceremony and reception, plus etiquette tips.",
-  published: '2027-01-06',
+  published: '2026-12-30',
   productCategory: 'beads-work-saree',
   markdown: `
 As a guest at an Indian wedding, wear a saree matched to each function: yellow for Haldi, green or bright colours for Mehndi, something with shimmer and movement for Sangeet, a rich traditional saree for the wedding ceremony, and your most elegant, darker or sequinned saree for the reception. Indian weddings run over two to four days with a different mood at every event, and dressing for each one is how guests show respect and join the celebration. The two rules that never change: do not wear white or black to the religious ceremony, and do not outshine the bride.
@@ -28,7 +28,7 @@ The Sangeet is the music and dance night, and it is the guest dress code at its 
 | Haldi | Yellow, marigold, light green | Printed georgette, simple fabrics | Turmeric stains, choose an easy saree |
 | Mehndi | Green, pink, orange, multi colour | Light embroidery, florals, chiffon | Hands busy with henna, keep it light |
 | Sangeet | Jewel tones, metallics | Soft net, sequins, beads work | You will dance, pin the pallu |
-| Wedding ceremony | Red family, maroon, deep pink, royal tones | Silk blends, hand work, embroidery | The most traditional and covered look |
+| Wedding ceremony | Maroon, deep pink, royal tones | Silk blends, hand work, embroidery | The most traditional and covered look |
 | Reception | Deep or pastel elegance, shimmer | Fendy satin, organza, sequin lines | Closest to a formal evening gown mood |
 
 For the ceremony itself, wear your most traditional saree: silk blends, hand work or embroidery in deep, auspicious colours. Many guests avoid wearing the exact bridal red in some families, while in others red is welcome on everyone, so if you are close to the family, a quick question settles it. Cover shoulders during the religious rituals if the family is traditional, which a normally draped pallu does naturally.
