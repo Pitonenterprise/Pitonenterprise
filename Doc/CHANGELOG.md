@@ -3,7 +3,8 @@
 > Running log of notable changes, newest first. Update with every meaningful change.
 
 ## 2026-12-25 (Security + payment fixes) — pending deploy
-> **Before deploying:** run `Doc/migrations/2026-12-25-security-fixes.sql` on the live database.
+> **Before deploying:** run both `Doc/migrations/2026-12-25-*.sql` files on the live database.
+> (`media-object-key` is only needed with Supabase Storage on, so test upgrades with it enabled.)
 - **Admin access.** `Users` and `Media` writes are now explicitly admin-only. Payload's default
   allowed any signed-in customer to create admins.
 - **Email verification can't be skipped.** Customers are created only via `/api/auth/register`;
