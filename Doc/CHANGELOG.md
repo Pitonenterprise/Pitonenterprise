@@ -2,7 +2,15 @@
 
 > Running log of notable changes, newest first. Update with every meaningful change.
 
-## 2026-12-25 (Security + payment fixes) — pending deploy
+## 2026-12-29 (Product cards + database lock)
+- **Product cards are 9:16** (were 3:4). Many photos are 9:16 shots saved as 3:4 with white side bars;
+  the new shape trims the bars. Homepage sections show up to 4 products in 4 columns on desktop.
+- **Softer look.** Cards have a thin border (gold on hover); page background is a lighter cream (`#fcf9f4`).
+- **Header.** Menu items now line up vertically.
+- **Row Level Security** enabled on every `public` table (`Doc/migrations/2026-12-29-enable-rls.sql`,
+  already applied to live). Run it again after adding tables.
+
+## 2026-12-25 (Security + payment fixes)
 > **Before deploying:** run both `Doc/migrations/2026-12-25-*.sql` files on the live database.
 > (`media-object-key` is only needed with Supabase Storage on, so test upgrades with it enabled.)
 - **Admin access.** `Users` and `Media` writes are now explicitly admin-only. Payload's default

@@ -6,21 +6,23 @@ import { WishlistButton } from './WishlistButton'
 
 export function ProductCard({ product }: { product: StoreProduct }) {
   const hasImage = !!product.image?.url
+  // Cards are 9:16 because many product photos are 9:16 shots saved as 3:4 with white side
+  // bars. object-cover trims exactly those bars and keeps the full height of the saree.
   return (
     <div className="group relative">
       <Link href={`/products/${product.slug}`} className="block">
-        <div className="relative overflow-hidden rounded-sm bg-line/40">
+        <div className="relative overflow-hidden rounded-md border border-line bg-white transition-colors duration-300 group-hover:border-gold/60">
           {hasImage ? (
             <Image
               src={product.image!.url}
               alt={product.image!.alt || product.title}
               width={768}
               height={1024}
-              className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+              className="aspect-[9/16] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
             />
           ) : (
             <div
-              className="aspect-[3/4] w-full transition duration-500 group-hover:scale-[1.03]"
+              className="aspect-[9/16] w-full transition duration-500 group-hover:scale-[1.03]"
               style={{ background: product.accentColor || 'linear-gradient(145deg,#6e1f3b,#4a1228)' }}
             />
           )}

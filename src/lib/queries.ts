@@ -257,7 +257,7 @@ export async function getFeaturedByCategory(): Promise<
   const categories = await getCategories()
   const sections = await Promise.all(
     categories.map(async (category) => {
-      const { products } = await getProducts({ categorySlug: category.slug, limit: 3 })
+      const { products } = await getProducts({ categorySlug: category.slug, limit: 4 })
       return { category, products }
     }),
   )

@@ -2,7 +2,7 @@
 
 /* ===== Piton Enterprise design tokens (from Claude Design "Piton Enterprise.dc.html") ===== */
 :root {
-  --background: #f7f1e8;     /* warm cream */
+  --background: #fcf9f4;     /* light cream */
   --foreground: #2a2320;     /* ink */
   --wine: #6e1f3b;           /* primary maroon/wine */
   --wine-deep: #4a1228;      /* deep wine (announcement bar) */
