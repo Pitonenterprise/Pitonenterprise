@@ -2,6 +2,10 @@
 
 > Running log of notable changes, newest first. Update with every meaningful change.
 
+## 2027-01-01 (Blouse length answer)
+- Added "What does 0.8 meter blouse length mean?" to the saree length article and the shop page FAQs,
+  because Search Console shows people searching for it. The stitched blouse article links to it.
+
 ## 2026-12-29 (Product cards + database lock)
 - **Product cards are 9:16** (were 3:4). Many photos are 9:16 shots saved as 3:4 with white side bars;
   the new shape trims the bars. Homepage sections show up to 4 products in 4 columns on desktop.

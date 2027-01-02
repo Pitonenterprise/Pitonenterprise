@@ -5,13 +5,14 @@ export const stitchedBlouseVsBlousePieceHowToMeasure: BlogPost = {
   title: "Stitched Blouse vs Blouse Piece: Which Should You Buy (and How to Measure)?",
   description: "Buy the stitched blouse to wear your saree at once, or the blouse piece for a custom design and fit. Full comparison plus a step by step measuring guide.",
   published: '2026-12-30',
+  updated: '2027-01-01',
   productCategory: 'saree-with-stich-blouse',
   markdown: `
 Buy a saree with a stitched blouse if you want to wear it straight away, live far from a good tailor, or are buying from abroad: the blouse arrives finished, matched to the saree and ready to wear. Buy a saree with an unstitched blouse piece if you want a fully custom fit and a neckline or back design of your own choosing, and you have a tailor you trust. Neither is better in general; they solve different problems, and choosing wrong is the most common reason a new saree sits unworn in a cupboard.
 
 ## What Each Option Actually Is
 
-Most sarees are sold with a blouse piece: a length of fabric, usually 80 cm to 1 metre, attached at one end of the saree or included separately, which you take to a tailor to be cut and stitched to your measurements and design. A stitched-blouse saree skips that entire step. The blouse is already made, usually with the saree's own border or matching embroidery worked into it, and often with margin inside the seams so a tailor can let it out or take it in slightly if needed.
+Most sarees are sold with a blouse piece: a length of fabric, usually 80 cm to 1 metre, attached at one end of the saree or included separately, which you take to a tailor to be cut and stitched to your measurements and design. If a listing says "blouse 0.8 meter", that is the fabric length, as our [saree length and blouse piece guide](/blog/saree-length-width-blouse-piece-explained) explains. A stitched-blouse saree skips that entire step. The blouse is already made, usually with the saree's own border or matching embroidery worked into it, and often with margin inside the seams so a tailor can let it out or take it in slightly if needed.
 
 ## The Honest Comparison
 

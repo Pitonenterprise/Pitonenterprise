@@ -140,6 +140,7 @@ export function shopFaqs(products: StoreProduct[]): Faq[] {
         { q: 'How do I choose a saree for a wedding?', a: 'Look for richer work such as zari embroidery, sequins or beads with a wide border. For a day function or a smaller event, a printed or light hand work saree is more comfortable.' },
         ...rangeFaqs('saree', products),
         { q: 'Do your sarees come with a blouse?', a: 'Yes. Most come with an unstitched blouse piece that can be made to your own size, and a few come with a stitched blouse. The product page tells you which one you get.' },
+        { q: 'What does 0.8 meter blouse length mean?', a: 'It is the length of the unstitched blouse fabric: 0.8 metres is 80 cm, or about 31.5 inches. It is not the size of a finished blouse. A tailor cuts and stitches this fabric to your measurements.' },
         { q: 'Can you stitch the blouse for me?', a: 'Yes. Email us through our contact page with the product name and your measurements before you order, and we will reply with the details.' },
         PAYMENT,
         RETURNS,

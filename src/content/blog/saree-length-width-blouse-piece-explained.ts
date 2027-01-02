@@ -5,6 +5,7 @@ export const sareeLengthWidthBlousePieceExplained: BlogPost = {
   title: "Saree Length, Width and Blouse Piece Explained: What 5.5 Metres Actually Means",
   description: "A saree is 5.5 metres long and 44 to 47 inches wide, plus a 0.8 metre blouse piece. What that means for your height, draping style and tailoring, explained.",
   published: '2026-12-30',
+  updated: '2027-01-01',
   productCategory: 'hand-work-saree',
   markdown: `
 A standard saree is 5.5 metres long, which is about 6 yards or 18 feet, and between 44 and 47 inches wide. Most sarees also carry a blouse piece of about 0.8 metres at one end, giving a total cloth length of roughly 6.3 metres. The 5.5 metres divides into about 1 metre of pleats, 1 to 1.2 metres wrapped around the waist, and the rest forming the drape across the torso and the pallu over the shoulder. If you are under 5 feet 3 inches or over 5 feet 7 inches, the width matters more than the length, and this guide explains exactly how to judge both before you buy.
@@ -27,9 +28,17 @@ This is why a saree fits almost every body: the same 5.5 metres simply redistrib
 
 Width, sometimes called the height of the saree, runs from 44 to 47 inches (about 112 to 119 cm). It decides how much of your leg the saree covers below the waist tuck and how much tucking depth you get at the top. If you are 5 feet 7 inches or taller, choose 46 to 47 inch widths, because a 44 inch saree can end above the ankle and leave too little fabric to tuck securely. If you are 5 feet 2 inches or shorter, a 44 inch width is easier to manage and will not pool at your feet. Product pages should state the width; if yours does not, ask before ordering.
 
-## The Blouse Piece: 0.8 Metres, Explained
+## What Does 0.8 Meter Blouse Length Mean?
 
-The blouse piece is a separate section of cloth, usually 0.8 metres long and the same width as the saree, attached at the end opposite the pallu or supplied separately. Your tailor cuts it off and stitches a blouse to your measurements, typically using the full piece for sizes up to a 40 inch bust with elbow length sleeves; larger sizes or long sleeves may need the tailor to add plain matching fabric. Stitching usually takes 3 to 7 days locally.
+**It means the saree comes with 0.8 metres (80 cm, or about 31.5 inches) of unstitched fabric for making a blouse.** It is the length of the cloth, not the length or size of the finished blouse. You may also see it written as "blouse size 0.8 m" or "blouse piece 80 cm". They all mean the same thing.
+
+| What the listing says | What it means |
+|---|---|
+| Blouse length 0.8 meter | 80 cm of unstitched blouse fabric |
+| Saree 5.5 m + blouse 0.8 m | About 6.3 metres of cloth in total |
+| Blouse size 36 or 38 | A finished blouse, usually sized by bust in inches |
+
+This blouse piece is usually the same width as the saree. It is attached at the end opposite the pallu or supplied separately. Your tailor cuts it off and stitches a blouse to your measurements, typically using the full piece for sizes up to a 40 inch bust with elbow length sleeves; larger sizes or long sleeves may need the tailor to add plain matching fabric. Stitching usually takes 3 to 7 days locally.
 
 If you do not have a tailor, or your event is close, look for a ready made blouse in the [Saree With Stitched Blouse](/products/category/saree-with-stich-blouse) category. Some include blouse fabric rather than a finished blouse, so ask us if the product page is not clear.
 
@@ -52,6 +61,9 @@ A: 5.5 metres, which is about 18 feet or 6 yards. Including the blouse piece, to
 
 Q: What is a blouse piece?
 A: A section of about 0.8 metres of matching cloth supplied with the saree, which a tailor cuts and stitches into a blouse made to your measurements.
+
+Q: Is a 0.8 metre blouse piece enough for my size?
+A: It is usually enough up to about a 40 inch bust with sleeves to the elbow. For a larger size or long sleeves, ask your tailor first, as they may need to add matching fabric.
 
 Q: Is 5.5 metres enough for a tall woman?
 A: Yes for length, but check the width. Women over 5 feet 7 inches should choose a 46 to 47 inch width so the saree reaches the ankle with enough tuck.
